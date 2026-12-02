@@ -374,6 +374,17 @@
 	}
 }
 
+/* One line on how it is built, above the stack tags. Same voice as the
+   prose blocks, so it reads as part of the page rather than a caption. */
+.project-build-lead {
+	max-width: 72ch;
+	/* The block's grid row gap already spaces it from the tags. */
+	margin: 0;
+	font-size: 17px;
+	line-height: 1.7;
+	color: var(--gt-text-muted);
+}
+
 .project-stack {
 	border: 1px solid var(--gt-iron);
 	background: rgba(20, 20, 24, 0.5);
@@ -436,10 +447,16 @@
 	}
 
 	.project-result-body {
-		margin: 0;
-		font-size: 17px;
-		line-height: 1.65;
-		color: var(--gt-text-muted);
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+
+		p {
+			margin: 0;
+			font-size: 17px;
+			line-height: 1.65;
+			color: var(--gt-text-muted);
+		}
 	}
 }
 

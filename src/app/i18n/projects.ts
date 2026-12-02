@@ -315,12 +315,15 @@ export interface ProjectCopy {
 	tagline: string;
 	/** One-line outcome shown high on the page, for skim-readers. */
 	stinger: string;
+	/** Short line above the stack tags, saying how the thing is built. */
+	buildLead?: string;
 	goal: string[];
 	role: string[];
 	roleOwned: string[];
 	roleTeam: string[];
 	resultLead: string;
-	resultBody: string;
+	/** One or more paragraphs beside the result lead. */
+	resultBody: string[];
 	/** Closing pitch, in the reader's direction rather than the project's. */
 	outroLead: string;
 	/** Only for projects people might approach about the project itself
@@ -341,20 +344,20 @@ type CopyBySlug = Record<string, ProjectCopy>;
 const EN_COPY: CopyBySlug = {
 	guidance: {
 		tagline:
-			"A Claude plugin that gives an AI agent the UI design rules I kept looking up, each one with its source.",
+			"Ask Claude what spacing to use, then ask again in a new session: you get a different number and no source. GUIdance gives Claude the published design and accessibility rules I kept looking up, and makes it cite them.",
 		stinger:
-			"On twelve benchmark tests, Claude scores 97 to 100% with GUIdance and 69 to 87% without it. Same model, same files, same tools.",
+			"Tested on 12 projects with known problems planted in them: Claude alone finds and fixes 69 to 87%, with GUIdance 97 to 100%. Same model, same files, same tools.",
+		buildLead:
+			"Plain Markdown, no scripts, no server. Claude reads the rules, your theme and your global CSS before touching anything, then works from them.",
 		goal: [
-			"How much space between sections? Which corner radius? Is 14px fine for body text? Does this grey pass contrast on that blue? I kept searching for the same answers on every project. They exist, spread across Apple's guidelines, Material Design, the W3C and years of usability research, but ask an AI agent and you get a plausible number, a different one next time, and no source.",
-			"GUIdance puts them in one place, ranked by evidence: WCAG 2.2 first, then Apple, Material 3, Baymard, GOV.UK and large studies, then Nielsen Norman Group and smaller ones. Where sources disagree it settles the case, and every rule says when it is fine to break it. A rule with no source behind it is labelled as judgment instead of being dressed up as fact.",
-			"It also had to fit into real projects rather than replace them. GUIdance is not a UI kit: no components, no templates. It writes design tokens in the stack a project already uses, from plain CSS and Tailwind to MUI, shadcn/ui, SwiftUI and Jetpack Compose, and leaves the components and the design to the team that owns them.",
+			"How much space between sections? Which corner radius? Is 14px fine for body text? Does this grey pass contrast on that blue? The answers exist, spread across WCAG, Apple, Material 3, Baymard, GOV.UK and years of usability research. Ask an AI agent, though, and you get a plausible number that changes from one run to the next, with no source.",
+			"GUIdance puts those rules in one place, ranked by evidence: WCAG 2.2 first, then Apple, Material 3, Baymard, GOV.UK and large studies, then Nielsen Norman Group and smaller sources. Where sources disagree, it settles the conflict. Every rule says when it's fine to break it, and anything without a source is labelled as judgment.",
+			"It doesn't decide your taste. It's not a UI kit: no components, no templates, no colours of its own. You choose the density, the shape and the brand colour, it writes the matching tokens in your stack (from plain CSS and Tailwind to MUI, shadcn/ui, SwiftUI and Jetpack Compose) and keeps Claude consistent with them. Choices you make, including rules you decide to break, are saved and respected from then on.",
 		],
 		role: [
-			"The idea is mine, and so is every decision about what the plugin does: which rules it holds, how their sources are weighted, what each command is allowed to change, and when it has to stop and ask before touching a file.",
-			"Seven commands cover the work of a design system without being one. setup reads a project, builds colour roles from the brand colour and checks every text pair for contrast before writing anything. spacing and shape tune density and corners at the token source. build makes UI on those tokens. review returns one list, most serious first, each finding with its location, rule, source and fix. wcag goes through all 55 Level A and AA criteria of WCAG 2.2, on code or on a live page. fix repairs findings where they start: a token, the shared component, the parent's spacing.",
-			"Most of the work was testing. I built a testbed of small projects with problems planted in them, in plain HTML, Next.js and MUI, shadcn/ui, Vue, Expo and SwiftUI, each with an answer key, and scored more than 200 runs. Every failure became a fix: setup once wrote a file before the user had answered, a plain request to make a list tighter once never reached the spacing command. Each was caught by a test, fixed, and run again.",
-			"The benchmark is published with its limits: three runs per side, the lowest and highest scores, the problems GUIdance still missed in some runs, and the cost, 2 to 17 times more per task, because it reads its rules and more of the project. A number without its conditions is exactly what the plugin exists to avoid.",
-			"It is open source under the MIT licence, installs in one line in Claude Code, and also runs in the Claude desktop and web apps.",
+			"I designed and built it on my own: the scope, the rule set across 16 topics, how sources are weighted and conflicts resolved, the commands and what each one is allowed to change, and when it should stop and ask instead of guessing.",
+			"Most of the work was testing. I built a testbed of small projects across HTML, Next.js, MUI, shadcn/ui, Vue and Expo, each with problems planted in it and an answer key, then scored more than 200 runs. Every miss led to a fix and a rerun.",
+			"The benchmark is public, limits included: three runs per side, the lowest and highest scores, the problems it still misses, and the cost, 2 to 17 times more tokens per task. It's MIT-licensed, installs in one line in Claude Code, and works in the Claude desktop and web apps.",
 		],
 		roleOwned: [
 			"Concept and scope",
@@ -369,12 +372,14 @@ const EN_COPY: CopyBySlug = {
 		roleTeam: ["Claude Code"],
 		resultLead:
 			"UI rules an agent cites instead of guessing, so the same question gets the same answer, with its source, every time.",
-		resultBody:
-			"Built and published in under two weeks, now at version 1.11. The gain is consistency more than knowledge: without GUIdance the score depends on which files Claude happens to open, and one landing-page review swung from 19.5 to 54 out of 55 on whether it read the stylesheet. GUIdance reads the theme and the global CSS every time, and every finding comes with the rule and the source behind it.",
+		resultBody: [
+			"Built and published in under two weeks, now at version 1.15. The main gain isn't new knowledge, it's consistency. Without GUIdance, Claude's results depend on which files it happens to open: the same landing-page review scored 19.5 or 54 out of 55 depending on whether it read the stylesheet. GUIdance always reads the theme and global CSS first, and every finding comes with its rule and source.",
+			"It complements other tools rather than replacing them: Impeccable for visual taste, axe or Lighthouse for automated checks in CI, GUIdance to keep what Claude builds consistent and accessible.",
+		],
 		outroLead:
-			"Convinced? Send me a message about your project, especially if its interface needs a second look against rules you can check.",
+			"Want a second look at your interface? Send me a message, especially if it needs checking against rules you can verify.",
 		outroPartner:
-			"Want to try it on your own project? It is free and open source:",
+			"Or try GUIdance on your own project, it's free and open source:",
 		heroAlt:
 			"The GUIdance logo, a bracketed square, with the line Design rules with sources, for Claude, and its sources: WCAG 2.2, Material 3, Apple, Baymard, GOV.UK and NN/g.",
 		shotCaptions: [],
@@ -415,8 +420,9 @@ const EN_COPY: CopyBySlug = {
 		],
 		resultLead:
 			"Japan drawn in ten chapters of light, live at hikari-atlas.com, with 45 wallpapers anyone can download for free.",
-		resultBody:
+		resultBody: [
 			"From Mount Fuji to Japan at night, each chapter has a live animation, a gallery and a section on how it was made and from which sources. Ninety PNG files, desktop and phone, every unlit pixel exactly #000000. It also shows how I work with AI: the agent writes the code quickly, and the hard part, knowing whether the result is right, stays mine.",
+		],
 		outroLead:
 			"Convinced? Send me a message about your project, especially if it starts with data nobody has made readable yet.",
 		shotCaptions: [
@@ -463,8 +469,9 @@ const EN_COPY: CopyBySlug = {
 		roleTeam: ["Claude Code (database and API)"],
 		resultLead:
 			"A joke among friends became a live product, on a server I set up myself and now run this portfolio from.",
-		resultBody:
+		resultBody: [
 			"It has been up since July 2026: a Vue frontend I designed and mostly wrote, an API and database I built by directing an AI agent, and infrastructure I put together from an empty Linux box up to the TLS certificates. Two things I had never done before, a framework and a way of working, learned on something real enough that it has to stay up. The reviews are still mine to write.",
+		],
 		outroLead:
 			"Convinced? Send me a message about your project. I have a soft spot for the ones that start as an idea nobody has scoped yet.",
 		shotCaptions: ["a review", "the g-scale breakdown"],
@@ -518,8 +525,9 @@ const EN_COPY: CopyBySlug = {
 		],
 		resultLead:
 			"Research that only specialists could read became a product a global consulting firm now puts in front of its own clients.",
-		resultBody:
+		resultBody: [
 			"Eight years, many design iterations, and one constant: making psychometric data legible without making it wrong. What began as a Django prototype became a production SaaS running on its own infrastructure, serving brand work in English and Japanese: around 200,000 user profiles processed across 95+ psychological traits, 25 client analyses, and a single outage in five years of production.",
+		],
 		outroLead:
 			"Convinced? Send me a message about your own project and we will work out how I can help.",
 		outroPartner:
@@ -567,8 +575,9 @@ const EN_COPY: CopyBySlug = {
 		],
 		resultLead:
 			"A developer who had only ever built features inside ax3 took a whole site from the first design frame to a running service.",
-		resultBody:
+		resultBody: [
 			"The site has been live in English and Japanese since 2023 and is what Manzanita points people at: one page that explains Gen3 from nothing and ends in a contact form, and it brings in the enquiries it was built for. It has needed maintenance since, not development.",
+		],
 		outroLead:
 			"Convinced? Send me a message about your project, whether you need it built or someone to make sure it gets built right.",
 		shotCaptions: ["the gen3 case study, english", "the same section, japanese"],
@@ -610,8 +619,9 @@ const EN_COPY: CopyBySlug = {
 		],
 		resultLead:
 			"A brand guide drawn for print became a working bilingual site, with nothing to install, nothing to compile and nothing to go out of date.",
-		resultBody:
+		resultBody: [
 			"The venture behind it never found its funding, and the company and its domain are both gone now. That was never something a website could decide. What the site itself did was outlive all of it: with no framework and no build, the whole thing still opens and works today exactly as it did in production, straight from a local folder.",
+		],
 		outroLead:
 			"Convinced? Send me a message about your project, constraints included. The awkward ones are usually the interesting part.",
 		shotCaptions: ["the section system", "the product catalogue"],
@@ -628,20 +638,20 @@ const EN_COPY: CopyBySlug = {
 const FR_COPY: CopyBySlug = {
 	guidance: {
 		tagline:
-			"Un plugin Claude qui donne à un agent IA les règles de design d'interface que je cherchais sans cesse, chacune avec sa source.",
+			"Demandez à Claude quel espacement utiliser, puis reposez la question dans une nouvelle session : vous obtenez un autre chiffre, et aucune source. GUIdance donne à Claude les règles de design et d'accessibilité publiées que je cherchais sans cesse, et l'oblige à les citer.",
 		stinger:
-			"Sur douze tests de benchmark, Claude obtient 97 à 100% avec GUIdance et 69 à 87% sans. Même modèle, mêmes fichiers, mêmes outils.",
+			"Testé sur 12 projets où des problèmes connus ont été placés exprès : seul, Claude en trouve et corrige 69 à 87%, avec GUIdance 97 à 100%. Même modèle, mêmes fichiers, mêmes outils.",
+		buildLead:
+			"Du Markdown pur, sans script ni serveur. Claude lit les règles, votre thème et votre CSS global avant de toucher à quoi que ce soit, puis travaille à partir d'eux.",
 		goal: [
-			"Combien d'espace entre deux sections ? Quel arrondi pour les coins ? Du 14px, est-ce suffisant pour du texte courant ? Ce gris passe-t-il le contraste sur ce bleu ? Je cherchais les mêmes réponses à chaque projet. Elles existent, dispersées entre les recommandations d'Apple, Material Design, le W3C et des années de recherche en ergonomie, mais demandez à un agent IA et vous obtenez un chiffre plausible, un autre la fois suivante, et aucune source.",
-			"GUIdance les rassemble au même endroit, classées selon la solidité des preuves : WCAG 2.2 d'abord, puis Apple, Material 3, Baymard, GOV.UK et les grandes études, puis Nielsen Norman Group et les études plus modestes. Quand les sources se contredisent, il tranche, et chaque règle dit quand il est acceptable de l'enfreindre. Une règle sans source derrière elle est présentée comme un jugement, pas maquillée en fait établi.",
-			"Il devait aussi s'intégrer à de vrais projets plutôt que de les remplacer. GUIdance n'est pas un kit UI : ni composants, ni templates. Il écrit les design tokens dans la stack que le projet utilise déjà, du CSS pur et Tailwind à MUI, shadcn/ui, SwiftUI et Jetpack Compose, et laisse les composants et le design à l'équipe à qui ils appartiennent.",
+			"Combien d'espace entre deux sections ? Quel arrondi pour les coins ? Du 14px, est-ce suffisant pour du texte courant ? Ce gris passe-t-il le contraste sur ce bleu ? Les réponses existent, dispersées entre WCAG, Apple, Material 3, Baymard, GOV.UK et des années de recherche en ergonomie. Posez pourtant la question à un agent IA et vous obtenez un chiffre plausible, qui change d'une exécution à l'autre, sans source.",
+			"GUIdance rassemble ces règles au même endroit, classées selon la solidité des preuves : WCAG 2.2 d'abord, puis Apple, Material 3, Baymard, GOV.UK et les grandes études, puis Nielsen Norman Group et les sources plus modestes. Quand les sources se contredisent, il tranche. Chaque règle dit quand il est acceptable de l'enfreindre, et tout ce qui n'a pas de source est présenté comme un jugement.",
+			"Il ne décide pas de vos goûts. Ce n'est pas un kit UI : ni composants, ni templates, ni couleurs à lui. Vous choisissez la densité, les arrondis et la couleur de marque, il écrit les tokens correspondants dans votre stack (du CSS pur et Tailwind à MUI, shadcn/ui, SwiftUI et Jetpack Compose) et veille à ce que Claude s'y tienne. Vos choix, y compris les règles que vous décidez d'enfreindre, sont enregistrés et respectés par la suite.",
 		],
 		role: [
-			"L'idée est de moi, tout comme chaque décision sur ce que fait le plugin : quelles règles il contient, comment leurs sources sont pondérées, ce que chaque commande a le droit de modifier, et quand elle doit s'arrêter pour demander avant de toucher un fichier.",
-			"Sept commandes couvrent le travail d'un design system sans en être un. setup lit le projet, construit les rôles de couleur à partir de la couleur de marque et vérifie le contraste de chaque paire de texte avant d'écrire quoi que ce soit. spacing et shape règlent la densité et les arrondis à la source des tokens. build construit l'interface sur ces tokens. review rend une seule liste, du plus grave au moins grave, chaque problème avec son emplacement, sa règle, sa source et sa correction. wcag passe en revue les 55 critères de niveau A et AA des WCAG 2.2, sur du code ou sur une page en ligne. fix corrige les problèmes là où ils naissent : un token, le composant partagé, l'espacement du parent.",
-			"L'essentiel du travail a été de tester. J'ai monté un banc d'essai de petits projets truffés de problèmes volontaires, en HTML pur, Next.js et MUI, shadcn/ui, Vue, Expo et SwiftUI, chacun avec son corrigé, et noté plus de 200 exécutions. Chaque échec est devenu une correction : setup a un jour écrit un fichier avant que l'utilisateur ait répondu, une simple demande pour resserrer une liste n'atteignait pas la commande spacing. Chacun a été repéré par un test, corrigé, puis relancé.",
-			"Le benchmark est publié avec ses limites : trois exécutions de chaque côté, le score le plus bas et le plus haut, les problèmes que GUIdance a encore manqués dans certaines exécutions, et le coût, de 2 à 17 fois plus élevé par tâche, parce qu'il lit ses règles et une plus grande partie du projet. Un chiffre sans ses conditions, c'est précisément ce que le plugin est conçu pour éviter.",
-			"Il est open source sous licence MIT, s'installe en une ligne dans Claude Code, et fonctionne aussi dans les applications Claude, bureau et web.",
+			"Je l'ai conçu et construit seul : le périmètre, le jeu de règles sur 16 thèmes, la pondération des sources et l'arbitrage des désaccords, les commandes et ce que chacune a le droit de modifier, et le moment où il doit s'arrêter pour demander plutôt que deviner.",
+			"L'essentiel du travail a été de tester. J'ai monté un banc d'essai de petits projets en HTML, Next.js, MUI, shadcn/ui, Vue et Expo, chacun avec des problèmes placés exprès et un corrigé, puis noté plus de 200 exécutions. Chaque raté a donné lieu à une correction et à une nouvelle exécution.",
+			"Le benchmark est public, limites comprises : trois exécutions de chaque côté, le score le plus bas et le plus haut, les problèmes qu'il manque encore, et le coût, de 2 à 17 fois plus de tokens par tâche. Il est sous licence MIT, s'installe en une ligne dans Claude Code et fonctionne dans les applications Claude, bureau et web.",
 		],
 		roleOwned: [
 			"Concept et périmètre",
@@ -656,12 +666,14 @@ const FR_COPY: CopyBySlug = {
 		roleTeam: ["Claude Code"],
 		resultLead:
 			"Des règles d'interface qu'un agent cite au lieu de deviner : la même question obtient la même réponse, avec sa source, à chaque fois.",
-		resultBody:
-			"Construit et publié en moins de deux semaines, aujourd'hui en version 1.11. Le gain tient plus à la constance qu'aux connaissances : sans GUIdance, le score dépend des fichiers que Claude ouvre par hasard, et la revue d'une landing page est passée de 19,5 à 54 sur 55 selon qu'il lisait ou non la feuille de style. GUIdance lit le thème et le CSS global à chaque fois, et chaque problème signalé vient avec la règle et la source qui le justifient.",
+		resultBody: [
+			"Construit et publié en moins de deux semaines, aujourd'hui en version 1.15. Le gain principal n'est pas un savoir nouveau, c'est la constance. Sans GUIdance, les résultats de Claude dépendent des fichiers qu'il ouvre par hasard : la même revue de landing page a obtenu 19,5 ou 54 sur 55 selon qu'il avait lu ou non la feuille de style. GUIdance lit toujours d'abord le thème et le CSS global, et chaque problème signalé vient avec sa règle et sa source.",
+			"Il complète d'autres outils plutôt que de les remplacer : Impeccable pour le goût visuel, axe ou Lighthouse pour les vérifications automatiques en CI, GUIdance pour que ce que Claude construit reste cohérent et accessible.",
+		],
 		outroLead:
-			"Ça vous parle ? Écrivez-moi au sujet de votre projet, surtout si son interface mérite un second regard, à l'aune de règles vérifiables.",
+			"Envie d'un second regard sur votre interface ? Écrivez-moi, surtout si elle doit être vérifiée à l'aune de règles contrôlables.",
 		outroPartner:
-			"Envie de l'essayer sur votre propre projet ? Il est gratuit et open source :",
+			"Ou essayez GUIdance sur votre propre projet, il est gratuit et open source :",
 		heroAlt:
 			"Le logo de GUIdance, un carré entre crochets, avec la phrase Design rules with sources, for Claude, et ses sources : WCAG 2.2, Material 3, Apple, Baymard, GOV.UK et NN/g.",
 		shotCaptions: [],
@@ -702,8 +714,9 @@ const FR_COPY: CopyBySlug = {
 		],
 		resultLead:
 			"Le Japon dessiné en dix chapitres de lumière, en ligne sur hikari-atlas.com, avec 45 fonds d'écran que tout le monde peut télécharger gratuitement.",
-		resultBody:
+		resultBody: [
 			"Du mont Fuji au Japon de nuit, chaque chapitre a son animation en direct, sa galerie et une section qui explique comment il a été fait et à partir de quelles sources. Quatre-vingt-dix fichiers PNG, bureau et téléphone, chaque pixel non éclairé exactement #000000. Il montre aussi comment je travaille avec l'IA : l'agent écrit le code vite, et le plus difficile, savoir si le résultat est juste, reste mon travail.",
+		],
 		outroLead:
 			"Ça vous parle ? Écrivez-moi au sujet de votre projet, surtout s'il part de données que personne n'a encore rendues lisibles.",
 		shotCaptions: [
@@ -750,8 +763,9 @@ const FR_COPY: CopyBySlug = {
 		roleTeam: ["Claude Code (base de données et API)"],
 		resultLead:
 			"Une blague entre amis est devenue un produit en ligne, sur un serveur que j'ai monté moi-même et depuis lequel tourne ce portfolio.",
-		resultBody:
+		resultBody: [
 			"Il est en ligne depuis juillet 2026 : un front-end Vue que j'ai conçu et écrit en grande partie, une API et une base de données construites en dirigeant un agent IA, et une infrastructure montée depuis une machine Linux vide jusqu'aux certificats TLS. Deux choses que je n'avais jamais faites, un framework et une manière de travailler, apprises sur quelque chose d'assez réel pour devoir rester en ligne. Les critiques, elles, restent à écrire de ma main.",
+		],
 		outroLead:
 			"Ça vous parle ? Écrivez-moi au sujet de votre projet. J'ai un faible pour ceux qui démarrent comme une idée que personne n'a encore cadrée.",
 		shotCaptions: ["une critique", "le détail de la g-scale"],
@@ -805,8 +819,9 @@ const FR_COPY: CopyBySlug = {
 		],
 		resultLead:
 			"Une recherche que seuls des spécialistes pouvaient lire est devenue un produit qu'un cabinet de conseil d'envergure internationale présente aujourd'hui à ses propres clients.",
-		resultBody:
+		resultBody: [
 			"Huit ans, de nombreuses itérations de design, et une constante : rendre la donnée psychométrique lisible sans la trahir. Ce qui a commencé comme un prototype Django est devenu un SaaS en production sur sa propre infrastructure, utilisé pour des marques en anglais et en japonais : environ 200 000 profils utilisateurs traités sur plus de 95 traits psychologiques, 25 analyses clients, et une seule panne en cinq ans de production.",
+		],
 		outroLead:
 			"Ça vous parle ? Écrivez-moi au sujet de votre projet et on verra ensemble comment je peux aider.",
 		outroPartner:
@@ -854,8 +869,9 @@ const FR_COPY: CopyBySlug = {
 		],
 		resultLead:
 			"Un développeur qui n'avait construit que des fonctionnalités dans ax3 a mené un site entier de la première maquette au service en production.",
-		resultBody:
+		resultBody: [
 			"Le site est en ligne en anglais et en japonais depuis 2023, et c'est ce vers quoi Manzanita oriente ses prospects : une page qui explique le Gen3 en partant de zéro et se termine par un formulaire de contact, et il génère les demandes pour lesquelles il a été construit. Depuis, il a demandé de la maintenance, pas du développement.",
+		],
 		outroLead:
 			"Ça vous parle ? Écrivez-moi au sujet de votre projet, que vous cherchiez quelqu'un pour le construire ou pour vous assurer qu'il soit bien construit.",
 		shotCaptions: ["l'étude de cas gen3, en anglais", "la même section, en japonais"],
@@ -897,8 +913,9 @@ const FR_COPY: CopyBySlug = {
 		],
 		resultLead:
 			"Une charte graphique pensée pour le papier est devenue un site bilingue qui fonctionne, sans rien à installer, rien à compiler et rien qui se périme.",
-		resultBody:
+		resultBody: [
 			"Le projet derrière n'a jamais trouvé son financement, et l'entreprise comme son domaine ont disparu depuis. Ce n'était pas à un site web d'en décider. Ce que le site a fait, lui, c'est leur survivre : sans framework ni build, l'ensemble s'ouvre et fonctionne encore aujourd'hui exactement comme en production, directement depuis un dossier local.",
+		],
 		outroLead:
 			"Ça vous parle ? Écrivez-moi au sujet de votre projet, contraintes comprises. Ce sont souvent elles, le plus intéressant.",
 		shotCaptions: ["le système de sections", "le catalogue produits"],

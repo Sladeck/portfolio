@@ -234,6 +234,7 @@ export default function ProjectDetail({ slug, onNavigate }: ProjectDetailProps) 
 
 			<section className="project-block">
 				<h2 className="project-heading">{ui.buildHeading}</h2>
+				{copy.buildLead && <p className="project-build-lead">{copy.buildLead}</p>}
 				<div className="project-stack">
 					<div className="panel-tags">
 						{project.stack.map((tech) => (
@@ -314,7 +315,11 @@ export default function ProjectDetail({ slug, onNavigate }: ProjectDetailProps) 
 
 				<p className="project-result-lead">{copy.resultLead}</p>
 
-				<p className="project-result-body">{copy.resultBody}</p>
+				<div className="project-result-body">
+					{copy.resultBody.map((paragraph) => (
+						<p key={paragraph}>{paragraph}</p>
+					))}
+				</div>
 
 				{project.clients && (
 					<div className="project-clients">
