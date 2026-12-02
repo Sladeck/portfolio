@@ -4,7 +4,7 @@ import "./project-detail.css";
 import { useId, useState } from "react";
 import Panel from "./panel";
 import SectionLink from "./section-link";
-import StarCount from "./star-count";
+import RepoStats from "./repo-stats";
 import { useTranslations } from "../hooks/useTranslations";
 import { useLocale } from "../hooks/useLocale";
 import {
@@ -185,7 +185,7 @@ export default function ProjectDetail({ slug, onNavigate }: ProjectDetailProps) 
 						·
 					</span>
 					<span className="project-meta-fact">{project.note}</span>
-					<StarCount
+					<RepoStats
 						slug={project.slug}
 						enabled={Boolean(project.showStars)}
 						className="project-meta-fact"

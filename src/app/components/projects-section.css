@@ -97,7 +97,9 @@
 			font-size: 13px;
 			letter-spacing: 0.1em;
 			color: var(--gt-text-dim);
-			white-space: nowrap;
+			/* Wraps only at the " · " and ", " gaps: the GitHub counts
+			   join their words with no-break spaces, so a 320px card
+			   never clips them. */
 		}
 	}
 

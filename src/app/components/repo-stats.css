@@ -1,0 +1,12 @@
+.repo-stats-count {
+	/* Icon and number never part across a line break. */
+	white-space: nowrap;
+}
+
+.repo-stats-icon {
+	width: 1.1em;
+	height: 1.1em;
+	margin-right: 0.3em;
+	vertical-align: -0.15em;
+	color: var(--gt-gold);
+}

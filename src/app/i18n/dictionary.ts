@@ -58,9 +58,13 @@ export interface Dictionary {
 		/** Card link to a case study. The "> " prompt in front of it is
 		    markup, not part of the string. */
 		readMore: string;
-		/** Screen-reader words after the star count: "1 GitHub star", "12 GitHub stars". */
+		/** GitHub counts line: "GitHub: 52 stars, 4 forks". The prefix
+		    carries its own colon so French can put a space before it. */
+		githubPrefix: string;
 		starLabel: string;
 		starsLabel: string;
+		forkLabel: string;
+		forksLabel: string;
 		badges: {
 			personal: string;
 			platform: string;
@@ -229,8 +233,11 @@ const en: Dictionary = {
 		repoLabel: "repo",
 		offlineLabel: "OFFLINE",
 		readMore: "read_case_study",
-		starLabel: "GitHub star",
-		starsLabel: "GitHub stars",
+		githubPrefix: "GitHub:",
+		starLabel: "star",
+		starsLabel: "stars",
+		forkLabel: "fork",
+		forksLabel: "forks",
 		badges: {
 			personal: "PERSONAL",
 			platform: "PLATFORM",
@@ -406,8 +413,11 @@ const fr: Dictionary = {
 		repoLabel: "dépôt",
 		offlineLabel: "HORS LIGNE",
 		readMore: "lire_l_etude",
-		starLabel: "étoile sur GitHub",
-		starsLabel: "étoiles sur GitHub",
+		githubPrefix: "GitHub\u00a0:",
+		starLabel: "étoile",
+		starsLabel: "étoiles",
+		forkLabel: "fork",
+		forksLabel: "forks",
 		badges: {
 			personal: "PERSONNEL",
 			platform: "PLATEFORME",

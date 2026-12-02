@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { PROJECTS } from "../../i18n/projects";
 
-// Star counts for the projects that show one, keyed by slug. Visitors
+// Star and fork counts for the projects that show them, keyed by slug. Visitors
 // call this each time they open the page, and the answer is computed at
 // that moment rather than prerendered.
 //
@@ -14,10 +14,12 @@ import { PROJECTS } from "../../i18n/projects";
 const GITHUB_REPO = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/?$/;
 const FRESH_FOR_MS = 5 * 60 * 1000;
 
-let cached: { stars: Record<string, number>; at: number } | null = null;
-let refreshing: Promise<Record<string, number>> | null = null;
+type RepoStats = { stars: number; forks: number };
 
-async function starsFor(repository: string): Promise<number | null> {
+let cached: { repos: Record<string, RepoStats>; at: number } | null = null;
+let refreshing: Promise<Record<string, RepoStats>> | null = null;
+
+async function statsFor(repository: string): Promise<RepoStats | null> {
 	const match = GITHUB_REPO.exec(repository);
 	if (!match) return null;
 	try {
@@ -29,43 +31,49 @@ async function starsFor(repository: string): Promise<number | null> {
 			cache: "no-store",
 		});
 		if (!res.ok) return null;
-		const repo = (await res.json()) as { stargazers_count?: unknown };
-		return typeof repo.stargazers_count === "number" ? repo.stargazers_count : null;
+		const repo = (await res.json()) as {
+			stargazers_count?: unknown;
+			forks_count?: unknown;
+		};
+		return typeof repo.stargazers_count === "number" &&
+			typeof repo.forks_count === "number"
+			? { stars: repo.stargazers_count, forks: repo.forks_count }
+			: null;
 	} catch {
 		return null;
 	}
 }
 
-async function refresh(): Promise<Record<string, number>> {
+async function refresh(): Promise<Record<string, RepoStats>> {
 	// Start from the last good counts, so a repo GitHub fails on this time
-	// keeps its previous number.
-	const stars: Record<string, number> = { ...cached?.stars };
+	// keeps its previous numbers.
+	const repos: Record<string, RepoStats> = { ...cached?.repos };
 	await Promise.all(
 		PROJECTS.filter((project) => project.showStars && project.repository).map(
 			async (project) => {
-				const count = await starsFor(project.repository as string);
-				if (count !== null) stars[project.slug] = count;
+				const stats = await statsFor(project.repository as string);
+				if (stats !== null) repos[project.slug] = stats;
 			},
 		),
 	);
-	cached = { stars, at: Date.now() };
-	return stars;
+	cached = { repos, at: Date.now() };
+	return repos;
 }
 
 export async function GET() {
 	await connection();
 
-	let stars = cached?.stars;
+	let repos = cached?.repos;
 	if (!cached || Date.now() - cached.at > FRESH_FOR_MS) {
 		// Visitors arriving together share one refresh.
 		refreshing ??= refresh().finally(() => {
 			refreshing = null;
 		});
-		stars = await refreshing;
+		repos = await refreshing;
 	}
 
 	return Response.json(
-		{ stars: stars ?? {} },
+		{ repos: repos ?? {} },
 		// Live data: no browser or proxy should keep a copy.
 		{ headers: { "Cache-Control": "no-store" } },
 	);

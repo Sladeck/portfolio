@@ -3,7 +3,7 @@
 import "./projects-section.css";
 import Panel from "./panel";
 import SectionLink from "./section-link";
-import StarCount from "./star-count";
+import RepoStats from "./repo-stats";
 import { useTranslations } from "../hooks/useTranslations";
 import { useLocale } from "../hooks/useLocale";
 import { getProject, getProjectCopy, hasCaseStudy } from "../i18n/projects";
@@ -173,7 +173,7 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
 								</div>
 								<span className="project-note">
 									{project.note}
-									<StarCount
+									<RepoStats
 										slug={project.slug}
 										enabled={Boolean(getProject(project.slug)?.showStars)}
 										before={<span aria-hidden="true"> · </span>}
