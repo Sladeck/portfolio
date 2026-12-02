@@ -4,7 +4,12 @@
 
 	.panel-header {
 		display: flex;
+		/* When name and badge do not fit side by side (a long French badge
+		   on a 320px screen), the badge drops below the name instead of
+		   pushing the panel wider than its column. */
+		flex-wrap: wrap;
 		justify-content: space-between;
+		gap: 4px 12px;
 		padding: 8px 12px;
 		border-bottom: 1px solid var(--gt-iron);
 		font-size: 13px;
