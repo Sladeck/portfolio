@@ -252,7 +252,7 @@ const en: Dictionary = {
 				"Japan drawn only with light from real scientific data: ten chapters and 45 free OLED wallpapers. Concept, art direction and review by me, code written with Claude Code.",
 			obsidian:
 				"My own food blog, reviewing restaurants I love around the world. Design and frontend by me, backend built with Claude, on a Linux server I set up from scratch.",
-			ax3: "SaaS platform turning neuroscience research into marketing decisions, licensed by a major consulting firm. I owned product, design and engineering for eight years.",
+			ax3: "Neuroscience-based marketing SaaS licensed by a major consulting firm. Eight years owning product, design and engineering: ~200,000 profiles, one outage in five years.",
 			manzanita:
 				"Public website for Manzanita, my previous company in Tokyo, where we built ax3. A junior developer I mentored built it in English and Japanese, with me as tech lead.",
 			cominauv:
@@ -262,7 +262,7 @@ const en: Dictionary = {
 	contact: {
 		heading: "> initiate_contact",
 		intro:
-			"Freelance and currently available for new projects. Tell me what's broken or what needs building, I'll get back to you as soon as possible.",
+			"Freelance and currently available for new projects. Tell me what's broken or what needs building, and I'll reply within 24 hours on weekdays.",
 		fromLabel: "--from",
 		fromPlaceholder: "name & company",
 		replyToLabel: "--reply-to",
@@ -271,7 +271,7 @@ const en: Dictionary = {
 		bodyPlaceholder: "scope, timeline, budget range",
 		submit: "> send --now",
 		statusSending: "sending...",
-		statusSent: "sent, I'll get back to you soon",
+		statusSent: "sent, I'll reply within 24 hours on weekdays",
 		statusError: "failed to send, email me directly instead",
 		statusLimited: "too many attempts, email me directly at",
 		directLabel: "DIRECT",
@@ -432,7 +432,7 @@ const fr: Dictionary = {
 				"Le Japon dessiné uniquement avec de la lumière, à partir de vraies données : dix chapitres et 45 fonds d'écran OLED gratuits. Concept, direction artistique et relecture par moi, code par Claude Code.",
 			obsidian:
 				"Mon propre blog culinaire, où je partage les restaurants que j'aime à travers le monde. Design et frontend par moi, backend construit avec Claude, sur un serveur Linux monté de zéro.",
-			ax3: "Plateforme SaaS qui transforme la recherche en neurosciences en décisions marketing, aujourd'hui sous licence chez un grand cabinet de conseil. J'en ai porté le produit, le design et l'ingénierie pendant huit ans.",
+			ax3: "SaaS marketing fondé sur les neurosciences, sous licence chez un grand cabinet de conseil. Huit ans à en porter produit, design et ingénierie : ~200 000 profils, une seule panne en cinq ans.",
 			manzanita:
 				"Site public de Manzanita, ma précédente entreprise à Tokyo, où nous avons construit ax3. Un développeur junior que j'encadrais l'a réalisé en anglais et en japonais, avec moi en lead technique.",
 			cominauv:
@@ -442,7 +442,7 @@ const fr: Dictionary = {
 	contact: {
 		heading: "> initier_contact",
 		intro:
-			"Freelance et actuellement disponible pour de nouveaux projets. Dites-moi ce qui est cassé ou ce qu'il faut construire, je vous répondrai dès que possible.",
+			"Freelance et actuellement disponible pour de nouveaux projets. Dites-moi ce qui est cassé ou ce qu'il faut construire, je vous réponds sous 24 heures en semaine.",
 		fromLabel: "--de",
 		fromPlaceholder: "nom et société",
 		replyToLabel: "--reponse-a",
@@ -451,7 +451,7 @@ const fr: Dictionary = {
 		bodyPlaceholder: "périmètre, délais, budget",
 		submit: "> envoyer --maintenant",
 		statusSending: "envoi en cours...",
-		statusSent: "envoyé, je vous répondrai bientôt",
+		statusSent: "envoyé, je vous réponds sous 24 heures en semaine",
 		statusError: "échec de l'envoi, écrivez-moi directement",
 		statusLimited: "trop de tentatives, écrivez-moi directement à",
 		directLabel: "DIRECT",
