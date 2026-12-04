@@ -108,6 +108,13 @@
 		   the fold. */
 		align-self: start;
 
+		/* On a phone the name is sized against this column's width
+		   (cqi), not the viewport's: the screen frame and padding eat a
+		   fixed ~90px, so a vw size broke GUILLAUME mid-word at 360-390px. */
+		@media (max-width: 640px) {
+			container-type: inline-size;
+		}
+
 		.home-name {
 			position: relative;
 			margin: 0;
@@ -124,7 +131,9 @@
 			overflow-wrap: anywhere;
 
 			@media (max-width: 640px) {
-				font-size: clamp(40px, 16vw, 46px);
+				/* GUILLAUME in Cinzel 900 is ~6.6em wide: 14.6cqi keeps it
+				   on one line with a little room to spare. */
+				font-size: clamp(28px, 14.6cqi, 46px);
 			}
 
 			.home-name-text {
