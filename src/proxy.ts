@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { LOCALE_HEADER, localeFromPathname } from "./app/i18n/locale";
+import { NONCE_HEADER } from "./app/nonce";
+import { CF_ANALYTICS_TOKEN } from "./app/analytics";
 
 const LOCALE_COOKIE = "locale";
 
@@ -46,6 +48,8 @@ export function proxy(request: NextRequest) {
 	// Next reads the nonce back out of this request header while rendering
 	// and stamps it on every script and style tag it emits.
 	headers.set("Content-Security-Policy", csp);
+	// For our own <Script> tags (the analytics beacon).
+	headers.set(NONCE_HEADER, nonce);
 
 	const response = NextResponse.next({ request: { headers } });
 	response.headers.set("Content-Security-Policy", csp);
@@ -63,6 +67,10 @@ function contentSecurityPolicy(nonce: string): string {
 		`script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
 		`style-src 'self' ${isDev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
 		"img-src 'self' blob: data:",
+		// The manually embedded Cloudflare beacon always reports to
+		// cloudflareinsights.com, proxied or not. Allowed only when the
+		// layout actually renders it (production, token set).
+		`connect-src 'self'${CF_ANALYTICS_TOKEN && !isDev ? " https://cloudflareinsights.com" : ""}`,
 		"font-src 'self'",
 		"object-src 'none'",
 		"base-uri 'self'",
