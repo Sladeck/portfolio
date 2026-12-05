@@ -125,9 +125,12 @@ export default function ContactSection() {
 					</div>
 
 					<label className="contact-field">
-						<span>{dict.contact.fromLabel}</span>
+						<span className="contact-label">
+							<span className="contact-flag">{dict.contact.fromLabel}</span>{" "}
+							<span className="contact-hint">{dict.contact.fromHint}</span>
+						</span>
 						<div className="contact-input-row">
-							<span className="contact-prompt">$</span>
+							<span className="contact-prompt" aria-hidden="true">$</span>
 							<input
 								type="text"
 								name="from"
@@ -138,9 +141,12 @@ export default function ContactSection() {
 					</label>
 
 					<label className="contact-field">
-						<span>{dict.contact.replyToLabel}</span>
+						<span className="contact-label">
+							<span className="contact-flag">{dict.contact.replyToLabel}</span>{" "}
+							<span className="contact-hint">{dict.contact.replyToHint}</span>
+						</span>
 						<div className="contact-input-row">
-							<span className="contact-prompt">$</span>
+							<span className="contact-prompt" aria-hidden="true">$</span>
 							<input
 								type="email"
 								name="replyTo"
@@ -151,9 +157,12 @@ export default function ContactSection() {
 					</label>
 
 					<label className="contact-field">
-						<span>{dict.contact.bodyLabel}</span>
+						<span className="contact-label">
+							<span className="contact-flag">{dict.contact.bodyLabel}</span>{" "}
+							<span className="contact-hint">{dict.contact.bodyHint}</span>
+						</span>
 						<div className="contact-input-row contact-input-row--area">
-							<span className="contact-prompt">$</span>
+							<span className="contact-prompt" aria-hidden="true">$</span>
 							<textarea
 								name="body"
 								rows={9}

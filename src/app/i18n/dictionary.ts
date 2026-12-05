@@ -94,11 +94,17 @@ export interface Dictionary {
 	contact: {
 		heading: string;
 		intro: string;
+		/** Each field: the terminal flag, a plain-words hint shown beside
+		    it (part of the label, so it stays visible while typing), and an
+		    example as the placeholder. */
 		fromLabel: string;
+		fromHint: string;
 		fromPlaceholder: string;
 		replyToLabel: string;
+		replyToHint: string;
 		replyToPlaceholder: string;
 		bodyLabel: string;
+		bodyHint: string;
 		bodyPlaceholder: string;
 		submit: string;
 		statusSending: string;
@@ -280,11 +286,14 @@ const en: Dictionary = {
 		intro:
 			"Freelance and currently available for new projects. Tell me what's broken or what needs building, and I'll reply within 24 hours on weekdays.",
 		fromLabel: "--from",
-		fromPlaceholder: "name & company",
+		fromHint: "your name and company",
+		fromPlaceholder: "Jane Smith, Acme",
 		replyToLabel: "--reply-to",
-		replyToPlaceholder: "your@email.com",
+		replyToHint: "the email I should reply to",
+		replyToPlaceholder: "jane@acme.com",
 		bodyLabel: "--body",
-		bodyPlaceholder: "scope, timeline, budget range",
+		bodyHint: "what you need, by when, budget range",
+		bodyPlaceholder: "Hi Guillaume, \u2026",
 		submit: "> send --now",
 		statusSending: "sending...",
 		statusSent: "sent, I'll reply within 24 hours on weekdays",
@@ -467,11 +476,14 @@ const fr: Dictionary = {
 		intro:
 			"Freelance et actuellement disponible pour de nouveaux projets. Dites-moi ce qui est cassé ou ce qu'il faut construire, je vous réponds sous 24 heures en semaine.",
 		fromLabel: "--de",
-		fromPlaceholder: "nom et société",
+		fromHint: "votre nom et votre société",
+		fromPlaceholder: "Camille Martin, Acme",
 		replyToLabel: "--reponse-a",
-		replyToPlaceholder: "votre@email.com",
+		replyToHint: "l'email où vous répondre",
+		replyToPlaceholder: "camille@acme.fr",
 		bodyLabel: "--message",
-		bodyPlaceholder: "périmètre, délais, budget",
+		bodyHint: "votre besoin, vos délais, votre budget",
+		bodyPlaceholder: "Bonjour Guillaume, \u2026",
 		submit: "> envoyer --maintenant",
 		statusSending: "envoi en cours...",
 		statusSent: "envoyé, je vous réponds sous 24 heures en semaine",

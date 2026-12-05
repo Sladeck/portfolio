@@ -48,6 +48,23 @@
 		@media (max-width: 640px) {
 			font-size: 14px;
 		}
+
+		/* The flag keeps the terminal look; the hint beside it says the
+		   same thing in plain words and, unlike a placeholder, stays put
+		   once the visitor starts typing. */
+		.contact-label {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			column-gap: 10px;
+			row-gap: 2px;
+		}
+
+		.contact-hint {
+			letter-spacing: 0.02em;
+			text-transform: none;
+			color: var(--gt-text-muted);
+		}
 	}
 
 	.contact-input-row {
