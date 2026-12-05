@@ -56,7 +56,7 @@ export default function HomeClient() {
 					}
 				>
 					{activeSection === "home" && <HomeSection onNavigate={goTo} />}
-					{activeSection === "about" && <AboutSection />}
+					{activeSection === "about" && <AboutSection onNavigate={goTo} />}
 					{activeSection === "changelog" && <ChangelogSection />}
 					{activeSection === "projects" && <ProjectsSection onNavigate={goTo} />}
 					{activeSection === "contact" && <ContactSection />}

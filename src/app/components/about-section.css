@@ -17,6 +17,27 @@
 				margin-top: 12px;
 			}
 		}
+
+		/* Same primary button as home's hire_me. */
+		.about-cta {
+			display: inline-block;
+			margin-top: 32px;
+			padding: 8px 16px;
+			border: 1px solid var(--gt-gold);
+			font-size: 15px;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--gt-gold);
+			text-decoration: none;
+			transition:
+				background-color 0.15s ease,
+				color 0.15s ease;
+
+			&:hover {
+				background: var(--gt-gold);
+				color: var(--gt-bg);
+			}
+		}
 	}
 
 	.about-panels {

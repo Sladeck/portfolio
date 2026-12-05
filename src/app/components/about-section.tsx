@@ -2,7 +2,9 @@
 
 import "./about-section.css";
 import Panel from "./panel";
+import SectionLink from "./section-link";
 import { useTranslations } from "../hooks/useTranslations";
+import type { SectionId } from "./nav";
 
 // Tech/tool names are proper nouns, identical in every language, so this
 // list isn't part of the translation dictionary.
@@ -54,8 +56,13 @@ function TagPanel({ title, tags }: { title: string; tags: string[] }) {
 	);
 }
 
-// About page: bio, then toolbelt/adjacent-fields/hobbies tag panels.
-export default function AboutSection() {
+interface AboutSectionProps {
+	onNavigate: (id: SectionId) => void;
+}
+
+// About page: bio ending in a hire_me link, then toolbelt/adjacent-fields/
+// hobbies tag panels.
+export default function AboutSection({ onNavigate }: AboutSectionProps) {
 	const dict = useTranslations();
 
 	return (
@@ -67,6 +74,12 @@ export default function AboutSection() {
 						{paragraph}
 					</p>
 				))}
+
+				{/* The story ends on an offer, so the way to take it up
+				    sits right under it rather than back up in the nav. */}
+				<SectionLink id="contact" onNavigate={onNavigate} className="about-cta">
+					{dict.home.hireMe}
+				</SectionLink>
 			</div>
 
 			<div className="about-panels">
