@@ -42,6 +42,16 @@ export interface Dictionary {
 		languagesBadge: string;
 		languages: LabelValue[];
 		inspirationLinkLabel: string;
+		/** Recommendation from LinkedIn, shown under the actions. */
+		quote: {
+			text: string;
+			author: string;
+			role: string;
+			/** Link text pointing at the original on LinkedIn. */
+			source: string;
+			/** Set when the text is a translation of the original. */
+			note?: string;
+		};
 	};
 	about: {
 		paragraphs: string[];
@@ -194,6 +204,12 @@ const en: Dictionary = {
 			{ label: "JAPANESE", value: "Lower intermediate" },
 		],
 		inspirationLinkLabel: "Where the design came from",
+		quote: {
+			text: "Hard working and engaged, Guillaume showed good capabilities in learning new technologies at every layer of the stack […] Given the chance, I'd work with Guillaume again.",
+			author: "Ryan McGrath",
+			role: "my direct manager at Manzanita",
+			source: "on LinkedIn",
+		},
 	},
 	about: {
 		paragraphs: [
@@ -374,6 +390,13 @@ const fr: Dictionary = {
 			{ label: "JAPONAIS", value: "Pré-intermédiaire" },
 		],
 		inspirationLinkLabel: "D'où vient ce design",
+		quote: {
+			text: "Travailleur et impliqué, Guillaume a montré de bonnes capacités à apprendre de nouvelles technologies à tous les niveaux de la stack […] Si l'occasion se présentait, je retravaillerais avec Guillaume.",
+			author: "Ryan McGrath",
+			role: "mon responsable direct chez Manzanita",
+			source: "sur LinkedIn",
+			note: "traduit de l'anglais",
+		},
 	},
 	about: {
 		paragraphs: [

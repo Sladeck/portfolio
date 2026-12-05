@@ -220,6 +220,47 @@
 		}
 	}
 
+	/* Gold rule, not the case studies' green stinger: this is someone
+	   else speaking, so it reads apart from my own claims. */
+	.home-quote {
+		max-width: 44ch;
+		margin: 40px 0 0;
+		padding-left: 14px;
+		border-left: 2px solid var(--gt-gold);
+
+		.home-quote-text {
+			margin: 0;
+
+			p {
+				margin: 0;
+				font-size: 15px;
+				line-height: 1.6;
+				color: var(--gt-text-muted);
+			}
+		}
+
+		.home-quote-caption {
+			margin-top: 10px;
+			font-size: 13px;
+			line-height: 1.5;
+			color: var(--gt-text-dim);
+
+			.home-quote-author {
+				color: var(--gt-gold);
+			}
+
+			.home-quote-source {
+				color: inherit;
+				text-decoration: underline;
+				text-underline-offset: 3px;
+
+				&:hover {
+					color: var(--gt-green);
+				}
+			}
+		}
+	}
+
 	.home-panels {
 		display: grid;
 		gap: 16px;

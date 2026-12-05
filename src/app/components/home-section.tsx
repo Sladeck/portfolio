@@ -10,7 +10,7 @@ interface HomeSectionProps {
 	onNavigate: (id: SectionId) => void;
 }
 
-// Homepage hero: name, tagline, hire_me/view_work actions, languages,
+// Homepage hero: name, tagline, hire_me/view_work actions, a quote, languages,
 // and the services/toolset panels.
 export default function HomeSection({ onNavigate }: HomeSectionProps) {
 	const dict = useTranslations();
@@ -66,6 +66,27 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
 							{dict.home.viewWork}
 						</SectionLink>
 					</div>
+
+					{/* Under the actions so it is on the first screen, where
+					    proof from someone else does the most work. */}
+					<figure className="home-quote">
+						<blockquote className="home-quote-text">
+							<p>&ldquo;{dict.home.quote.text}&rdquo;</p>
+						</blockquote>
+						<figcaption className="home-quote-caption">
+							<span className="home-quote-author">{dict.home.quote.author}</span>
+							, {dict.home.quote.role},{" "}
+							<a
+								href="https://linkedin.com/in/gmmoulin"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="home-quote-source"
+							>
+								{dict.home.quote.source}
+							</a>
+							{dict.home.quote.note && ` (${dict.home.quote.note})`}
+						</figcaption>
+					</figure>
 				</div>
 
 				<div className="home-panels">
