@@ -271,9 +271,9 @@ const en: Dictionary = {
 			guidance:
 				"Open-source Claude plugin giving an AI agent UI design rules with their sources, from spacing to WCAG 2.2. On twelve UI tests, Claude scores 97 to 100% with it, 69 to 87% without.",
 			hikari:
-				"Japan drawn only with light from real scientific data: ten chapters and 45 free OLED wallpapers. Concept, art direction and review by me, code written with Claude Code.",
+				"Japan drawn only with light from real scientific data: ten chapters and 45 free OLED wallpapers. Concept, art direction and data review by me, built by directing Claude Code.",
 			obsidian:
-				"My own food blog, reviewing restaurants I love around the world. Design and frontend by me, backend built with Claude, on a Linux server I set up from scratch.",
+				"My own food blog, reviewing restaurants I love around the world. Design and frontend by me, API built by directing Claude Code, on a Linux server I set up from scratch.",
 			ax3: "Neuroscience-based marketing SaaS licensed by a major consulting firm. Eight years owning product, design and engineering: ~200,000 profiles, one outage in five years.",
 			manzanita:
 				"Public website for Manzanita, my previous company in Tokyo, where we built ax3. A junior developer I mentored built it in English and Japanese, with me as tech lead.",
@@ -461,9 +461,9 @@ const fr: Dictionary = {
 			guidance:
 				"Plugin Claude open source qui donne à un agent IA des règles de design d'interface avec leurs sources, de l'espacement aux WCAG 2.2. Sur douze tests, Claude obtient 97 à 100% avec et 69 à 87% sans.",
 			hikari:
-				"Le Japon dessiné uniquement avec de la lumière, à partir de vraies données : dix chapitres et 45 fonds d'écran OLED gratuits. Concept, direction artistique et relecture par moi, code par Claude Code.",
+				"Le Japon dessiné uniquement avec de la lumière, à partir de vraies données : dix chapitres et 45 fonds d'écran OLED gratuits. Conçu, mis en image et vérifié par moi, construit en dirigeant Claude Code.",
 			obsidian:
-				"Mon propre blog culinaire, où je partage les restaurants que j'aime à travers le monde. Design et frontend par moi, backend construit avec Claude, sur un serveur Linux monté de zéro.",
+				"Mon propre blog culinaire, où je partage les restaurants que j'aime à travers le monde. Design et frontend par moi, API construite en dirigeant Claude Code, sur un serveur Linux monté de zéro.",
 			ax3: "SaaS marketing fondé sur les neurosciences, sous licence chez un grand cabinet de conseil. Huit ans à en porter produit, design et ingénierie : ~200 000 profils, une seule panne en cinq ans.",
 			manzanita:
 				"Site public de Manzanita, ma précédente entreprise à Tokyo, où nous avons construit ax3. Un développeur junior que j'encadrais l'a réalisé en anglais et en japonais, avec moi en lead technique.",
