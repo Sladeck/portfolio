@@ -152,7 +152,7 @@ const en: Dictionary = {
 			inspiration: `Inspiration · ${SITE_NAME}`,
 		},
 		descriptions: {
-			"": "Freelance full-stack engineer based in France. Django, React and Next.js, eight years of shipping product end to end.",
+			"": "Freelance full-stack engineer based in France: I build, secure and take over web products. Django, React and Next.js, eight years shipping end to end.",
 			about: "Background, toolbelt, and adjacent fields.",
 			projects: "A selection of projects, including ax3.io, GUIdance, Hikari Atlas, Manzanita, and The Obsidian Table.",
 			changelog: "Latest public commits from github.com/Sladeck.",
@@ -180,7 +180,7 @@ const en: Dictionary = {
 		metaAvailable: "AVAILABLE",
 		subtitle: "Freelance full-stack engineer",
 		tagline:
-			"Based in France with 8 years of international experience. I take product from a blank page to a live release, start to finish.",
+			"I build, secure and take over web products for startups and growing teams, on my own or alongside your developers. Eight years shipping a SaaS end to end, now freelance from France.",
 		hireMe: "> hire_me",
 		viewWork: "> view_work",
 		servicesTitle: "SERVICES",
@@ -341,7 +341,7 @@ const fr: Dictionary = {
 			inspiration: `Inspiration · ${SITE_NAME}`,
 		},
 		descriptions: {
-			"": "Ingénieur full-stack freelance basé en France. Django, React et Next.js, huit ans à livrer des produits de bout en bout.",
+			"": "Ingénieur full-stack freelance basé en France : je construis, sécurise et reprends des produits web. Django, React et Next.js, huit ans à livrer de bout en bout.",
 			about: "Parcours, boîte à outils, et domaines connexes.",
 			projects: "Une sélection de projets, dont ax3.io, GUIdance, Hikari Atlas, Manzanita et The Obsidian Table.",
 			changelog: "Derniers commits publics depuis github.com/Sladeck.",
@@ -369,7 +369,7 @@ const fr: Dictionary = {
 		metaAvailable: "DISPONIBLE",
 		subtitle: "Ingénieur full-stack freelance",
 		tagline:
-			"Basé en France, avec 8 ans d'expérience internationale. Je prends un produit de la page blanche jusqu'à sa mise en ligne, du début à la fin.",
+			"Je construis, sécurise et reprends des produits web pour des startups et des équipes en croissance, seul ou aux côtés de vos développeurs. Huit ans à livrer un SaaS de bout en bout, désormais freelance depuis la France.",
 		hireMe: "> me_recruter",
 		viewWork: "> voir_projets",
 		servicesTitle: "SERVICES",

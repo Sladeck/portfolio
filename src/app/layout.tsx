@@ -21,7 +21,7 @@ const cinzel = Cinzel({
 // this with the localized title/description.
 const TITLE = "Moulin Guillaume · Freelance Full-Stack Engineer";
 const DESCRIPTION =
-	"Freelance full-stack engineer based in France. Django, React and Next.js, eight years of shipping product end to end.";
+	"Freelance full-stack engineer based in France: I build, secure and take over web products. Django, React and Next.js, eight years shipping end to end.";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
