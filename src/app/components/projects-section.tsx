@@ -107,7 +107,7 @@ const PROJECTS: Project[] = [
 	},
 ];
 
-// Project cards, plus a small link over to the changelog page.
+// Project cards, then a small link over to the changelog page.
 export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
 	const dict = useTranslations();
 	const locale = useLocale();
@@ -115,14 +115,6 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
 	return (
 		<section className="projects-section">
 			<h1 className="sr-only">Projects</h1>
-			<SectionLink
-				id="changelog"
-				onNavigate={onNavigate}
-				className="projects-changelog-link"
-			>
-				{dict.projects.changelogLink}
-			</SectionLink>
-
 			<div className="projects-list">
 				{PROJECTS.map((project) => (
 					<Panel
@@ -241,6 +233,16 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
 					</Panel>
 				))}
 			</div>
+
+			{/* After the cards, not before: a client comes for the work,
+			    and the commit log is a detail for whoever wants more. */}
+			<SectionLink
+				id="changelog"
+				onNavigate={onNavigate}
+				className="projects-changelog-link"
+			>
+				{dict.projects.changelogLink}
+			</SectionLink>
 		</section>
 	);
 }
