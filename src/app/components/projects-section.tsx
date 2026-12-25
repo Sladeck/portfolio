@@ -60,6 +60,18 @@ const PROJECTS: Project[] = [
 		repository: "https://github.com/Sladeck/GUIdance",
 	},
 	{
+		key: "portkeep",
+		slug: "portkeep",
+		name: "PortKeep",
+		url: "https://portkeep.gmmoulin.com",
+		badgeKey: "openSource",
+		stack: ["RUST", "TAURI", "MCP"],
+		note: "EN",
+		image: "/projects/portkeep.webp",
+		imageMobile: "/projects/portkeep-sm.webp",
+		repository: "https://github.com/Sladeck/PortKeep",
+	},
+	{
 		key: "hikari",
 		slug: "hikari-atlas",
 		name: "Hikari Atlas",

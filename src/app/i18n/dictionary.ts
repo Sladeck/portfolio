@@ -84,6 +84,7 @@ export interface Dictionary {
 		};
 		descriptions: {
 			guidance: string;
+			portkeep: string;
 			hikari: string;
 			obsidian: string;
 			ax3: string;
@@ -154,7 +155,7 @@ const en: Dictionary = {
 		descriptions: {
 			"": "Freelance full-stack engineer based in France: I build, secure and take over web products. Django, React and Next.js, eight years shipping end to end.",
 			about: "Background, toolbelt, and adjacent fields.",
-			projects: "A selection of projects, including ax3.io, GUIdance, Hikari Atlas, Manzanita, and The Obsidian Table.",
+			projects: "A selection of projects, including ax3.io, GUIdance, PortKeep, Hikari Atlas, Manzanita, and The Obsidian Table.",
 			changelog: "Latest public commits from github.com/Sladeck.",
 			contact: "Get in touch about freelance work.",
 			inspiration: "The references behind this site's terminal look.",
@@ -270,6 +271,8 @@ const en: Dictionary = {
 		descriptions: {
 			guidance:
 				"Open-source Claude plugin giving an AI agent UI design rules with their sources, from spacing to WCAG 2.2. On twelve UI tests, Claude scores 97 to 100% with it, 69 to 87% without.",
+			portkeep:
+				"Free desktop app that puts every local dev server in one list, for you and for your AI agent. Written in Rust, 6 MB on a Mac: concept and decisions by me, built by directing Claude Code.",
 			hikari:
 				"Japan drawn only with light from real scientific data: ten chapters and 45 free OLED wallpapers. Concept, art direction and data review by me, built by directing Claude Code.",
 			obsidian:
@@ -343,7 +346,7 @@ const fr: Dictionary = {
 		descriptions: {
 			"": "Ingénieur full-stack freelance basé en France : je construis, sécurise et reprends des produits web. Django, React et Next.js, huit ans à livrer de bout en bout.",
 			about: "Parcours, boîte à outils, et domaines connexes.",
-			projects: "Une sélection de projets, dont ax3.io, GUIdance, Hikari Atlas, Manzanita et The Obsidian Table.",
+			projects: "Une sélection de projets, dont ax3.io, GUIdance, PortKeep, Hikari Atlas, Manzanita et The Obsidian Table.",
 			changelog: "Derniers commits publics depuis github.com/Sladeck.",
 			contact: "Contactez-moi pour une mission freelance.",
 			inspiration: "Les références derrière le style terminal de ce site.",
@@ -460,6 +463,8 @@ const fr: Dictionary = {
 		descriptions: {
 			guidance:
 				"Plugin Claude open source qui donne à un agent IA des règles de design d'interface avec leurs sources, de l'espacement aux WCAG 2.2. Sur douze tests, Claude obtient 97 à 100% avec et 69 à 87% sans.",
+			portkeep:
+				"Application de bureau gratuite et open source : tous vos serveurs de dev locaux dans une seule liste, pour vous et votre agent IA. En Rust, 6 Mo sur Mac. Conçue par moi, construite en dirigeant Claude Code.",
 			hikari:
 				"Le Japon dessiné uniquement avec de la lumière, à partir de vraies données : dix chapitres et 45 fonds d'écran OLED gratuits. Conçu, mis en image et vérifié par moi, construit en dirigeant Claude Code.",
 			obsidian:

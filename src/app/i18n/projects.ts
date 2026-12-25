@@ -38,7 +38,9 @@ export interface ProjectMeta {
 	gallery: ProjectShot[];
 	/** Publicly listed on the project's own site. */
 	clients?: string[];
-	/** Show the GitHub repository's live star count. */
+	/** Show the GitHub repository's live star and fork counts. Only works
+	    for repositories under github.com/Sladeck, written as GitHub does,
+	    with no trailing slash (see api/github-stars). */
 	showStars?: boolean;
 }
 
@@ -134,6 +136,52 @@ export const PROJECTS: ProjectMeta[] = [
 			mobileWidth: 640,
 		},
 		gallery: [],
+	},
+	{
+		slug: "portkeep",
+		name: "PortKeep",
+		url: "https://portkeep.gmmoulin.com",
+		badgeKey: "openSource",
+		repository: "https://github.com/Sladeck/PortKeep",
+		showStars: true,
+		years: "2026",
+		note: "EN",
+		stack: [
+			"RUST",
+			"TAURI",
+			"TOKIO",
+			"AXUM",
+			"MCP",
+			"JAVASCRIPT",
+			"DOCKER",
+			"GITHUB ACTIONS",
+			"NGINX",
+		],
+		// The app's real interface, from the demo on its site: the projects
+		// in it are made up.
+		hero: {
+			src: "/projects/portkeep.webp",
+			srcMobile: "/projects/portkeep-sm.webp",
+			width: 1280,
+			height: 720,
+			mobileWidth: 640,
+		},
+		gallery: [
+			{
+				src: "/projects/portkeep-find.webp",
+				srcMobile: "/projects/portkeep-find-sm.webp",
+				width: 1280,
+				height: 720,
+				mobileWidth: 640,
+			},
+			{
+				src: "/projects/portkeep-memory.webp",
+				srcMobile: "/projects/portkeep-memory-sm.webp",
+				width: 1280,
+				height: 720,
+				mobileWidth: 640,
+			},
+		],
 	},
 	{
 		slug: "hikari-atlas",
@@ -387,6 +435,56 @@ const EN_COPY: CopyBySlug = {
 		metaTitle: "GUIdance",
 		metaDescription:
 			"An open-source Claude plugin with evidence-ranked UI design rules: design tokens, reviews and WCAG 2.2 checks, scoring 97 to 100% on tests where Claude alone scores 69 to 87%.",
+	},
+	portkeep: {
+		tagline:
+			"Every dev server on your machine in one list, started and stopped in one click, by you or by the AI agent you work with.",
+		stinger:
+			"An agent on its own starts a server, waits, then rereads the log to see if it's up. With PortKeep it asks once and gets one line per service when all of them are ready.",
+		buildLead:
+			"A Rust core in a native window. On a Mac with Apple silicon it's 6 MB to download and 13 MB installed, because it uses the system's browser engine instead of bringing its own. Your services live in a plain TOML file you can edit in the app or by hand.",
+		goal: [
+			"One web project often means a database in Docker, an API and a frontend, each in its own terminal tab. With a few projects open, I was searching through ten tabs to know what was running, what had failed and which program held the port.",
+			"AI agents add to it. They start servers too, in terminals you don't see, then spend time and tokens rereading logs to find out whether anything is up.",
+			"PortKeep is one list for both. You see what your agent started, and it sees what you started. Start a project and its services come up in order: the API waits for the database, the frontend waits for the API. If one fails, the error is right under its name. Set a memory limit, and the servers you used least recently are stopped to stay under it.",
+		],
+		role: [
+			"This one I directed rather than wrote: Claude Code wrote the Rust and the interface. What PortKeep does, what it refuses to do and what it looks like were my calls.",
+			"The strictest ones are about the agent. It gets five tools: status, start, stop, restart and logs. They reach only the services you listed, none of them runs any other command, and you can hide a service from them. Replies are short plain text, because an agent pays for every line it reads.",
+			"The window took about thirty drafts. In the early versions groups sat apart from the list, and I wanted one list where the servers of a project stay together. The draft I kept has that list on the left, what you open from it on the right, and settings edited in place, in a dark and a light theme.",
+			"Then came what turns a tool into a product: updates from inside the app, each checked against a signature before it installs, builds for macOS, Windows and Linux from a single tag, and a website where the window at the top is the real interface, running on two made-up projects. No account, no analytics, no crash reports.",
+		],
+		roleOwned: [
+			"Concept, scope and priorities",
+			"What an AI agent can and can't do",
+			"Interface direction, dark and light themes",
+			"Groups, pinned services, start and stop all",
+			"Adding services: scan or choose folders, then confirm",
+			"In-app updates and release process",
+			"Website, hosted on my own server",
+			"Open-source release under Apache 2.0",
+		],
+		roleTeam: ["Claude Code (Rust core, interface and website)"],
+		resultLead:
+			"One list that says what is running and what failed, for the developer and for the agent working beside them.",
+		resultBody: [
+			"Version 0.1.0 was tagged within five days of the first commit, with more than 200 automated tests. On my Mac the app takes about 100 MB of memory, window included, measured after 16 hours with six services and not counting what those services use.",
+			"It's young, and it says so. It's tested on macOS; the Windows and Linux builds are new and not tested yet, and on Windows the memory limit doesn't count plain processes yet. The README lists the known gaps, so you don't have to find them yourself.",
+		],
+		outroLead:
+			"Is there a tool your team keeps wishing it had? Send me a message and we'll work out the smallest version worth building.",
+		outroPartner:
+			"Or try PortKeep on your own projects, it's free and open source:",
+		heroAlt:
+			"The PortKeep window: dev servers grouped by project on the left, and the settings and live log of the selected one on the right.",
+		shotCaptions: ["finding your projects", "staying under a memory limit"],
+		shotAlts: [
+			"The Add services screen of PortKeep: the services found in two project folders, each with its command and port, and a server already running outside the app.",
+			"PortKeep after it stopped a service to stay under a memory limit: a notice says which one, how much memory it freed and that it was used least recently.",
+		],
+		metaTitle: "PortKeep",
+		metaDescription:
+			"A free, open-source desktop app in Rust that starts, stops and watches your local dev servers, and lets an AI agent do the same through five MCP tools.",
 	},
 	"hikari-atlas": {
 		tagline:
@@ -681,6 +779,56 @@ const FR_COPY: CopyBySlug = {
 		metaTitle: "GUIdance",
 		metaDescription:
 			"Un plugin Claude open source de règles de design d'interface classées par niveau de preuve : design tokens, revues et contrôles WCAG 2.2, avec 97 à 100% aux tests où Claude seul obtient 69 à 87%.",
+	},
+	portkeep: {
+		tagline:
+			"Tous les serveurs de dev de votre machine dans une seule liste, lancés et arrêtés en un clic, par vous ou par l'agent IA avec lequel vous travaillez.",
+		stinger:
+			"Seul, un agent lance un serveur, attend, puis relit le log pour savoir s'il est prêt. Avec PortKeep, il demande une fois et reçoit une ligne par service quand tous sont prêts.",
+		buildLead:
+			"Un cœur en Rust dans une fenêtre native. Sur un Mac Apple silicon, 6 Mo à télécharger et 13 Mo une fois installé, parce qu'il utilise le moteur web du système au lieu d'embarquer le sien. Vos services tiennent dans un simple fichier TOML, modifiable dans l'application ou à la main.",
+		goal: [
+			"Un projet web, c'est souvent une base de données dans Docker, une API et un frontend, chacun dans son onglet de terminal. Avec quelques projets ouverts, je fouillais dans dix onglets pour savoir ce qui tournait, ce qui avait échoué et quel programme occupait le port.",
+			"Les agents IA compliquent encore les choses. Eux aussi lancent des serveurs, dans des terminaux que vous ne voyez pas, puis passent du temps et des tokens à relire des logs pour savoir si quelque chose tourne.",
+			"PortKeep est une seule liste pour les deux. Vous voyez ce que votre agent a lancé, et il voit ce que vous avez lancé. Démarrez un projet et ses services se lancent dans l'ordre : l'API attend la base de données, le frontend attend l'API. Si l'un échoue, l'erreur s'affiche juste sous son nom. Fixez une limite de mémoire, et les serveurs utilisés le moins récemment sont arrêtés pour ne pas la dépasser.",
+		],
+		role: [
+			"Celui-ci, je l'ai dirigé plutôt qu'écrit : Claude Code a écrit le Rust et l'interface. Ce que PortKeep fait, ce qu'il refuse de faire et ce à quoi il ressemble, c'étaient mes décisions.",
+			"Les plus strictes concernent l'agent. Il dispose de cinq outils : status, start, stop, restart et logs. Ils n'atteignent que les services que vous avez listés, aucun n'exécute d'autre commande, et vous pouvez leur cacher un service. Les réponses sont en texte brut et courtes, parce qu'un agent paie chaque ligne qu'il lit.",
+			"La fenêtre a demandé une trentaine de maquettes. Dans les premières versions, les groupes étaient séparés de la liste, et je voulais une seule liste où les serveurs d'un même projet restent ensemble. La maquette retenue place cette liste à gauche, ce que vous y ouvrez à droite, et les réglages se modifient sur place, en thème sombre ou clair.",
+			"Puis est venu ce qui fait d'un outil un produit : des mises à jour depuis l'application, dont la signature est vérifiée avant l'installation, des versions macOS, Windows et Linux construites à partir d'un seul tag, et un site où la fenêtre en haut de page est la vraie interface, sur deux projets inventés. Pas de compte, pas de statistiques, pas de rapports de plantage.",
+		],
+		roleOwned: [
+			"Concept, périmètre et priorités",
+			"Ce qu'un agent IA peut faire ou non",
+			"Direction de l'interface, thèmes sombre et clair",
+			"Groupes, services épinglés, tout lancer ou arrêter",
+			"Ajout de services : recherche ou choix de dossiers, puis validation",
+			"Mises à jour intégrées et processus de publication",
+			"Site web, hébergé sur mon propre serveur",
+			"Publication open source sous licence Apache 2.0",
+		],
+		roleTeam: ["Claude Code (cœur Rust, interface et site web)"],
+		resultLead:
+			"Une seule liste qui dit ce qui tourne et ce qui a échoué, pour le développeur comme pour l'agent qui travaille à ses côtés.",
+		resultBody: [
+			"La version 0.1.0 a été taguée moins de cinq jours après le premier commit, avec plus de 200 tests automatisés. Sur mon Mac, l'application occupe environ 100 Mo de mémoire, fenêtre comprise, mesurés après 16 heures avec six services, sans compter ce que ces services utilisent.",
+			"Le projet est jeune, et il le dit. Il est testé sur macOS ; les versions Windows et Linux sont nouvelles et pas encore testées, et sous Windows la limite de mémoire ne compte pas encore les processus simples. Le README liste les manques connus, pour que vous n'ayez pas à les découvrir vous-même.",
+		],
+		outroLead:
+			"Un outil manque à votre équipe depuis longtemps ? Écrivez-moi, et nous définirons la plus petite version qui vaille la peine d'être construite.",
+		outroPartner:
+			"Ou essayez PortKeep sur vos propres projets, il est gratuit et open source :",
+		heroAlt:
+			"La fenêtre de PortKeep : les serveurs de dev groupés par projet à gauche, les réglages et le log en direct du serveur sélectionné à droite.",
+		shotCaptions: ["la recherche de projets", "sous la limite de mémoire"],
+		shotAlts: [
+			"L'écran Add services de PortKeep : les services trouvés dans deux dossiers de projet, chacun avec sa commande et son port, et un serveur qui tourne déjà en dehors de l'application.",
+			"PortKeep après l'arrêt d'un service pour rester sous une limite de mémoire : un message indique lequel, combien de mémoire a été libérée et qu'il était le moins récemment utilisé.",
+		],
+		metaTitle: "PortKeep",
+		metaDescription:
+			"Une application de bureau gratuite et open source en Rust qui lance, arrête et surveille vos serveurs de dev locaux, et laisse un agent IA faire de même via cinq outils MCP.",
 	},
 	"hikari-atlas": {
 		tagline:
