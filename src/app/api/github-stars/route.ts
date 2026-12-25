@@ -7,11 +7,13 @@ import { PROJECTS } from "../../i18n/projects";
 //
 // GitHub is still asked at most once every five minutes: without a token
 // it allows 60 calls an hour per server, and the changelog route spends
-// up to ~41 of those on its hourly refresh. The cache lives in this
-// server process. When the five minutes are up the next visitor waits for
-// the fresh number instead of being served the old one, and if GitHub
-// fails (rate limit, outage) the last good count is kept.
-const GITHUB_REPO = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/?$/;
+// up to ~41 of those on its hourly refresh. One call lists every public
+// repository of the account, so another project showing its stars costs
+// nothing more. The cache lives in this server process. When the five
+// minutes are up the next visitor waits for the fresh number instead of
+// being served the old one, and if GitHub fails (rate limit, outage) the
+// last good count is kept.
+const REPOS_URL = "https://api.github.com/users/Sladeck/repos?per_page=100";
 const FRESH_FOR_MS = 5 * 60 * 1000;
 
 type RepoStats = { stars: number; forks: number };
@@ -19,43 +21,52 @@ type RepoStats = { stars: number; forks: number };
 let cached: { repos: Record<string, RepoStats>; at: number } | null = null;
 let refreshing: Promise<Record<string, RepoStats>> | null = null;
 
-async function statsFor(repository: string): Promise<RepoStats | null> {
-	const match = GITHUB_REPO.exec(repository);
-	if (!match) return null;
+/** Counts for every repository of the account, keyed by lowercase URL.
+ *  Empty if GitHub could not answer. */
+async function fetchStats(): Promise<Map<string, RepoStats>> {
+	const stats = new Map<string, RepoStats>();
 	try {
-		const res = await fetch(`https://api.github.com/repos/${match[1]}`, {
+		const res = await fetch(REPOS_URL, {
 			headers: {
 				Accept: "application/vnd.github+json",
 				"User-Agent": "moulin-portfolio",
 			},
 			cache: "no-store",
 		});
-		if (!res.ok) return null;
-		const repo = (await res.json()) as {
+		if (!res.ok) return stats;
+		const repos = (await res.json()) as {
+			html_url?: unknown;
 			stargazers_count?: unknown;
 			forks_count?: unknown;
-		};
-		return typeof repo.stargazers_count === "number" &&
-			typeof repo.forks_count === "number"
-			? { stars: repo.stargazers_count, forks: repo.forks_count }
-			: null;
+		}[];
+		for (const repo of repos) {
+			if (
+				typeof repo.html_url === "string" &&
+				typeof repo.stargazers_count === "number" &&
+				typeof repo.forks_count === "number"
+			) {
+				stats.set(repo.html_url.toLowerCase(), {
+					stars: repo.stargazers_count,
+					forks: repo.forks_count,
+				});
+			}
+		}
 	} catch {
-		return null;
+		// Network failure or an unexpected answer: keep what was read.
 	}
+	return stats;
 }
 
 async function refresh(): Promise<Record<string, RepoStats>> {
 	// Start from the last good counts, so a repo GitHub fails on this time
 	// keeps its previous numbers.
 	const repos: Record<string, RepoStats> = { ...cached?.repos };
-	await Promise.all(
-		PROJECTS.filter((project) => project.showStars && project.repository).map(
-			async (project) => {
-				const stats = await statsFor(project.repository as string);
-				if (stats !== null) repos[project.slug] = stats;
-			},
-		),
-	);
+	const stats = await fetchStats();
+	for (const project of PROJECTS) {
+		if (!project.showStars || !project.repository) continue;
+		const found = stats.get(project.repository.toLowerCase());
+		if (found) repos[project.slug] = found;
+	}
 	cached = { repos, at: Date.now() };
 	return repos;
 }
