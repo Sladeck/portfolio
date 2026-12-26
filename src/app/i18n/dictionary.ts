@@ -269,19 +269,19 @@ const en: Dictionary = {
 		},
 		descriptions: {
 			guidance:
-				"An open-source Claude plugin with design rules and their sources. On 12 test projects, Claude fixes 97 to 100% of the problems with it, and 69 to 87% on its own.",
+				"An open-source Claude plugin with design rules and their sources.",
 			portkeep:
-				"A free, open-source desktop app to manage local dev servers from one list, by hand or through an AI agent. I decided what it does and how it looks, and Claude Code wrote the code.",
+				"A free, open-source desktop app to manage local dev servers from one list.",
 			hikari:
-				"Japan drawn with light from real scientific data, with ten chapters and 45 free wallpapers. I directed the project and checked the data, and Claude Code wrote most of the code.",
+				"Japan drawn with light from real scientific data, with 45 free wallpapers.",
 			obsidian:
-				"My reviews of the restaurants I love around the world. I designed the site and wrote most of the frontend, built the API by directing Claude Code, and set up the server.",
+				"My reviews of the restaurants I love around the world, on a site I designed myself.",
 			ax3:
-				"A marketing platform based on neuroscience, licensed by a major consulting firm. I led product, design and engineering for eight years, with one outage in five years.",
+				"A marketing platform based on neuroscience, licensed by a major consulting firm.",
 			manzanita:
-				"The site of the company behind ax3, in English and Japanese. A junior developer built it with me as tech lead, and I reviewed his work and went through the deployment with him.",
+				"The site of the company behind ax3, which a junior developer built with me as tech lead.",
 			cominauv:
-				"A site for an amethyst quarry, in French and English. I wrote it by hand in HTML and CSS from a print brand guide, because the client wanted as little JavaScript as possible.",
+				"A site for an amethyst quarry, in French and English, written by hand in HTML and CSS.",
 		},
 	},
 	contact: {
@@ -461,19 +461,19 @@ const fr: Dictionary = {
 		},
 		descriptions: {
 			guidance:
-				"Un plugin Claude gratuit et open source, avec des règles de design d'interface et leurs sources. Sur 12 projets de test, Claude corrige 97 à 100% des problèmes avec lui, et 69 à 87% tout seul.",
+				"Un plugin Claude gratuit et open source, avec des règles de design d'interface et leurs sources.",
 			portkeep:
-				"Une application de bureau gratuite et open source pour gérer ses serveurs de dev locaux dans une seule liste, à la main ou via un agent IA. J'ai décidé de ce qu'elle fait, Claude Code a écrit le code.",
+				"Une application de bureau gratuite et open source pour gérer ses serveurs de dev locaux dans une seule liste.",
 			hikari:
-				"Le Japon dessiné avec de la lumière à partir de vraies données, en dix chapitres et 45 fonds d'écran gratuits. J'ai dirigé le projet et vérifié les données, Claude Code a écrit l'essentiel du code.",
+				"Le Japon dessiné avec de la lumière à partir de vraies données scientifiques, avec 45 fonds d'écran gratuits.",
 			obsidian:
-				"Mes critiques des restaurants que j'aime à travers le monde. J'ai conçu le site, écrit la plus grande partie du frontend, construit l'API en dirigeant Claude Code, et monté le serveur.",
+				"Mes critiques des restaurants que j'aime à travers le monde, sur un site que j'ai aussi conçu.",
 			ax3:
-				"Une plateforme marketing fondée sur les neurosciences, sous licence chez un grand cabinet de conseil. J'ai mené produit, design et ingénierie pendant huit ans, avec ~200 000 profils et une seule panne en cinq ans.",
+				"Une plateforme marketing fondée sur les neurosciences, sous licence chez un grand cabinet de conseil.",
 			manzanita:
-				"Le site de l'entreprise derrière ax3, en anglais et en japonais. Un développeur junior que j'encadrais l'a construit, et j'ai participé au design, relu son travail et fait le premier déploiement avec lui.",
+				"Le site de l'entreprise derrière ax3, qu'un développeur junior a construit avec moi comme tech lead.",
 			cominauv:
-				"Un site pour une carrière d'améthyste, en français et en anglais. Je l'ai écrit à la main en HTML et CSS à partir d'une charte papier, parce que le client voulait le moins de JavaScript possible.",
+				"Un site pour une carrière d'améthyste, en français et en anglais, écrit à la main en HTML et CSS.",
 		},
 	},
 	contact: {

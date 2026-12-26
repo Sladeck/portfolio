@@ -1,7 +1,9 @@
 "use client";
 
 import "./projects-section.css";
+import "./project-colors.css";
 import Panel from "./panel";
+import ProjectLogo from "./project-logo";
 import SectionLink from "./section-link";
 import RepoStats from "./repo-stats";
 import { useTranslations } from "../hooks/useTranslations";
@@ -55,8 +57,8 @@ const PROJECTS: Project[] = [
 		badgeKey: "openSource",
 		stack: ["CLAUDE CODE", "WCAG 2.2", "DESIGN TOKENS"],
 		note: "EN",
-		image: "/projects/guidance.webp",
-		imageMobile: "/projects/guidance-sm.webp",
+		image: "/projects/guidance-before-after.webp",
+		imageMobile: "/projects/guidance-before-after-sm.webp",
 		repository: "https://github.com/Sladeck/GUIdance",
 	},
 	{
@@ -102,7 +104,8 @@ const PROJECTS: Project[] = [
 		badgeKey: "personal",
 		stack: ["VUE.JS", "NODE.JS"],
 		note: "EN",
-		image: "/projects/obsidian_table.webp",
+		image: "/projects/obsidian-hero.webp",
+		imageMobile: "/projects/obsidian-hero-sm.webp",
 		repository: "https://github.com/Sladeck/TheObsidianTable"
 	},
 	{
@@ -140,9 +143,13 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
 						}
 					>
 						<div className="project-body">
-							<div className="project-thumb">
+							<div className={`project-cover project-color--${project.slug}`}>
+								<div className="project-logo">
+									<ProjectLogo slug={project.slug} alt="" />
+								</div>
 								{/* eslint-disable-next-line @next/next/no-img-element */}
 								<img
+									className="project-cover-shot"
 									src={project.image}
 									srcSet={
 										project.imageMobile

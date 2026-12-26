@@ -23,6 +23,9 @@ export interface ProjectShot {
 export interface ProjectMeta {
 	slug: string;
 	name: string;
+	/** Light version, for the project's dark colour (project-colors.css).
+	    Size in px on a /projects card, at the file's own ratio. */
+	logo: { src: string; width: number; height: number };
 	url: string;
 	/** Category chip, resolved against dict.projects.badges. */
 	badgeKey: "personal" | "platform" | "companySite" | "clientWork" | "openSource";
@@ -48,6 +51,7 @@ export const PROJECTS: ProjectMeta[] = [
 	{
 		slug: "ax3",
 		name: "ax3",
+		logo: { src: "/projects/logos/ax3.svg", width: 67, height: 35 },
 		url: "https://ax3.io",
 		badgeKey: "platform",
 		years: "2018 – 2026",
@@ -110,6 +114,7 @@ export const PROJECTS: ProjectMeta[] = [
 	{
 		slug: "guidance",
 		name: "GUIdance",
+		logo: { src: "/projects/logos/guidance.webp", width: 156, height: 32 },
 		// No site of its own: the repository is the product page, so the
 		// detail page shows one link instead of two pointing at the same URL.
 		url: "https://github.com/Sladeck/GUIdance",
@@ -126,13 +131,13 @@ export const PROJECTS: ProjectMeta[] = [
 			"DESIGN TOKENS",
 			"EVALS",
 		],
-		// The repository's social preview: there is no UI to screenshot,
-		// the plugin works inside Claude.
+		// From the repository's README: there is no UI to screenshot, the
+		// plugin works inside Claude, so this shows what it changes.
 		hero: {
-			src: "/projects/guidance.webp",
-			srcMobile: "/projects/guidance-sm.webp",
+			src: "/projects/guidance-before-after-full.webp",
+			srcMobile: "/projects/guidance-before-after-full-sm.webp",
 			width: 1280,
-			height: 640,
+			height: 802,
 			mobileWidth: 640,
 		},
 		gallery: [],
@@ -140,6 +145,7 @@ export const PROJECTS: ProjectMeta[] = [
 	{
 		slug: "portkeep",
 		name: "PortKeep",
+		logo: { src: "/projects/logos/portkeep.svg", width: 149, height: 37 },
 		url: "https://portkeep.gmmoulin.com",
 		badgeKey: "openSource",
 		repository: "https://github.com/Sladeck/PortKeep",
@@ -186,6 +192,7 @@ export const PROJECTS: ProjectMeta[] = [
 	{
 		slug: "hikari-atlas",
 		name: "Hikari Atlas",
+		logo: { src: "/projects/logos/hikari-atlas.svg", width: 163, height: 37 },
 		url: "https://hikari-atlas.com",
 		badgeKey: "personal",
 		repository: "https://github.com/Sladeck/hikari-atlas",
@@ -234,6 +241,7 @@ export const PROJECTS: ProjectMeta[] = [
 	{
 		slug: "manzanita",
 		name: "Manzanita",
+		logo: { src: "/projects/logos/manzanita.svg", width: 160, height: 38 },
 		url: "https://mnzt.io",
 		badgeKey: "companySite",
 		years: "2023",
@@ -279,6 +287,7 @@ export const PROJECTS: ProjectMeta[] = [
 	{
 		slug: "the-obsidian-table",
 		name: "The Obsidian Table",
+		logo: { src: "/projects/logos/the-obsidian-table.svg", width: 240, height: 36 },
 		url: "https://the-obsidian-table.com",
 		badgeKey: "personal",
 		repository: "https://github.com/Sladeck/TheObsidianTable",
@@ -325,6 +334,7 @@ export const PROJECTS: ProjectMeta[] = [
 	{
 		slug: "cominauv",
 		name: "cominauv",
+		logo: { src: "/projects/logos/cominauv.svg", width: 140, height: 46 },
 		url: "https://cominauv.fr",
 		badgeKey: "clientWork",
 		// The domain no longer resolves at all: the company behind it is
@@ -361,7 +371,7 @@ export const PROJECTS: ProjectMeta[] = [
 
 export interface ProjectCopy {
 	tagline: string;
-	/** One-line outcome shown high on the page, for skim-readers. */
+	/** Second fact worth knowing, in green under the result lead. */
 	stinger: string;
 	/** Short line above the stack tags, saying how the thing is built. */
 	buildLead?: string;
@@ -429,7 +439,7 @@ const EN_COPY: CopyBySlug = {
 		outroPartner:
 			"GUIdance is free and open source:",
 		heroAlt:
-			"The GUIdance logo, a bracketed square, with the line Design rules with sources, for Claude, and its sources: WCAG 2.2, Material 3, Apple, Baymard, GOV.UK and NN/g.",
+			"A phone booking page before and after GUIdance fixed it, with each problem and its fix numbered.",
 		shotCaptions: [],
 		shotAlts: [],
 		metaTitle: "GUIdance",
@@ -772,7 +782,7 @@ const FR_COPY: CopyBySlug = {
 		outroPartner:
 			"GUIdance est gratuit et open source :",
 		heroAlt:
-			"Le logo de GUIdance, un carré entre crochets, avec la phrase Design rules with sources, for Claude, et ses sources : WCAG 2.2, Material 3, Apple, Baymard, GOV.UK et NN/g.",
+			"Une page de réservation mobile avant et après correction par GUIdance, avec chaque problème et sa correction numérotés.",
 		shotCaptions: [],
 		shotAlts: [],
 		metaTitle: "GUIdance",

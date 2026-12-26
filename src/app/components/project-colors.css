@@ -1,0 +1,36 @@
+/* Each project's own colour, darkened, shared by its /projects card and
+   the cover of its page. Classes keyed by slug, not inline styles: the
+   production CSP blocks style attributes, and dev does not.
+
+   --project-focus is the part of the screenshot the cover keeps when it
+   crops it. */
+.project-color--ax3 {
+	background: #0b2a63;
+}
+
+.project-color--guidance {
+	background: #3a1c12;
+}
+
+.project-color--portkeep {
+	background: #163526;
+}
+
+.project-color--hikari-atlas {
+	--project-focus: right top;
+	background: #1c1006;
+}
+
+.project-color--manzanita {
+	background: #3d0b14;
+}
+
+.project-color--the-obsidian-table {
+	--project-focus: center top;
+	background: #221c40;
+}
+
+.project-color--cominauv {
+	--project-focus: center top;
+	background: #06463a;
+}

@@ -1,8 +1,10 @@
 "use client";
 
 import "./project-detail.css";
+import "./project-colors.css";
 import { useId, useState } from "react";
 import Panel from "./panel";
+import ProjectLogo from "./project-logo";
 import SectionLink from "./section-link";
 import RepoStats from "./repo-stats";
 import { useTranslations } from "../hooks/useTranslations";
@@ -27,7 +29,6 @@ function Shot({
 	caption,
 	pendingLabel,
 	sizes,
-	priority,
 }: {
 	shot: ProjectShot;
 	alt: string;
@@ -35,7 +36,6 @@ function Shot({
 	pendingLabel: string;
 	/** Rendered width of this slot, for picking the right srcSet entry. */
 	sizes: string;
-	priority?: boolean;
 }) {
 	return (
 		<figure className="project-shot">
@@ -61,7 +61,7 @@ function Shot({
 						width={shot.width}
 						height={shot.height}
 						alt={alt}
-						loading={priority ? "eager" : "lazy"}
+						loading="lazy"
 					/>
 				) : (
 					<span className="project-shot-pending">[ {pendingLabel} ]</span>
@@ -128,8 +128,9 @@ function CollapsibleProse({
 	);
 }
 
-// Long-form case study for a single project: story (goal → role → build),
-// screenshots, then the result as the closing emphasis.
+// Long-form case study for a single project: a cover that carries on from
+// its /projects card, the result, then the story behind it (goal → role →
+// build) and the full screenshots.
 export default function ProjectDetail({ slug, onNavigate }: ProjectDetailProps) {
 	const dict = useTranslations();
 	const locale = useLocale();
@@ -157,46 +158,39 @@ export default function ProjectDetail({ slug, onNavigate }: ProjectDetailProps) 
 
 	return (
 		<section className="project-detail">
-			<SectionLink id="projects" onNavigate={onNavigate} className="project-back">
-				&lsaquo; {ui.back}
-			</SectionLink>
+			<header className={`project-header project-color--${project.slug}`}>
+				<div className="project-header-text">
+					<SectionLink
+						id="projects"
+						onNavigate={onNavigate}
+						className="project-back"
+					>
+						&lsaquo; {ui.back}
+					</SectionLink>
 
-			<header className="project-header">
-				<div className="project-title-row">
-					<h1 className="project-name">{project.name}</h1>
-					<span className="project-badge">
-						{dict.projects.badges[project.badgeKey]}
-					</span>
-				</div>
+					<h1 className="project-name">
+						<ProjectLogo slug={project.slug} alt={project.name} scale={1.6} />
+					</h1>
 
-				{/* Side by side: at full width each of these on its own line
-				    left half the row empty. */}
-				<div className="project-lede">
 					<p className="project-tagline">{copy.tagline}</p>
 
-					<p className="project-stinger">
-						<span aria-hidden="true">&rarr;</span> {copy.stinger}
-					</p>
-				</div>
+					<div className="project-meta-row">
+						<span className="project-badge">
+							{dict.projects.badges[project.badgeKey]}
+						</span>
+						<span className="project-meta-fact">{project.years}</span>
+						<span className="project-meta-sep" aria-hidden="true">
+							·
+						</span>
+						<span className="project-meta-fact">{project.note}</span>
+						<RepoStats
+							slug={project.slug}
+							enabled={Boolean(project.showStars)}
+							className="project-meta-stats"
+						/>
+					</div>
 
-				<div className="project-meta-row">
-					<span className="project-meta-fact">{project.years}</span>
-					<span className="project-meta-sep" aria-hidden="true">
-						·
-					</span>
-					<span className="project-meta-fact">{project.note}</span>
-					<RepoStats
-						slug={project.slug}
-						enabled={Boolean(project.showStars)}
-						className="project-meta-fact"
-						before={
-							<span className="project-meta-sep" aria-hidden="true">
-								·
-							</span>
-						}
-					/>
-
-					<span className="project-meta-links">
+					<div className="project-header-links">
 						{project.offline ? (
 							<span className="project-cta project-cta--offline">
 								{ui.offline}
@@ -228,51 +222,55 @@ export default function ProjectDetail({ slug, onNavigate }: ProjectDetailProps) 
 								{ui.repo} &#8599;
 							</a>
 						)}
-					</span>
+					</div>
+				</div>
+
+				{/* Cropped, and silent for screen readers: the whole
+				    screenshot is further down, with its description. */}
+				<div className="project-header-shot">
+					{/* eslint-disable-next-line @next/next/no-img-element */}
+					<img
+						src={project.hero.src}
+						srcSet={
+							project.hero.srcMobile
+								? `${project.hero.srcMobile} ${project.hero.mobileWidth}w, ${project.hero.src} ${project.hero.width}w`
+								: undefined
+						}
+						sizes="(max-width: 640px) 100vw, 800px"
+						alt=""
+					/>
 				</div>
 			</header>
 
-			<section className="project-block">
-				<h2 className="project-heading">{ui.buildHeading}</h2>
-				{copy.buildLead && <p className="project-build-lead">{copy.buildLead}</p>}
-				<div className="project-stack">
-					<div className="panel-tags">
-						{project.stack.map((tech) => (
-							<span className="panel-tag" key={tech}>
-								{tech}
-							</span>
-						))}
-					</div>
+			<section className="project-result">
+				<h2 className="project-result-heading">{ui.resultHeading}</h2>
+
+				<div className="project-result-main">
+					<p className="project-result-lead">{copy.resultLead}</p>
+					<p className="project-stinger">
+						<span aria-hidden="true">&rarr;</span> {copy.stinger}
+					</p>
 				</div>
-			</section>
 
-			{/* Hero and gallery share one container so the gap between the
-			    big shot and the row below it matches the gap inside that
-			    row, and all three read as a single block of screenshots. */}
-			<div className="project-shots">
-				<Shot
-					shot={project.hero}
-					alt={copy.heroAlt ?? `${project.name} screenshot`}
-					pendingLabel={ui.shotPending}
-					sizes="(max-width: 640px) 100vw, 1136px"
-					priority
-				/>
+				<div className="project-result-body">
+					{copy.resultBody.map((paragraph) => (
+						<p key={paragraph}>{paragraph}</p>
+					))}
+				</div>
 
-				{project.gallery.length > 0 && (
-					<div className="project-gallery">
-						{project.gallery.map((shot, index) => (
-							<Shot
-								key={shot.src ?? `pending-${index}`}
-								shot={shot}
-								alt={copy.shotAlts[index] || `${project.name} screenshot`}
-								caption={copy.shotCaptions[index]}
-								pendingLabel={ui.shotPending}
-								sizes="(max-width: 640px) 100vw, 568px"
-							/>
-						))}
+				{project.clients && (
+					<div className="project-clients">
+						<span className="project-clients-label">{ui.clients}</span>
+						<div className="panel-tags">
+							{project.clients.map((client) => (
+								<span className="panel-tag" key={client}>
+									{client}
+								</span>
+							))}
+						</div>
 					</div>
 				)}
-			</div>
+			</section>
 
 			<section className="project-block">
 				<h2 className="project-heading">{ui.goalHeading}</h2>
@@ -310,35 +308,49 @@ export default function ProjectDetail({ slug, onNavigate }: ProjectDetailProps) 
 				</div>
 			</section>
 
-			<section className="project-result">
-				<h2 className="project-result-heading">{ui.resultHeading}</h2>
-
-				<p className="project-result-lead">{copy.resultLead}</p>
-
-				<div className="project-result-body">
-					{copy.resultBody.map((paragraph) => (
-						<p key={paragraph}>{paragraph}</p>
-					))}
-				</div>
-
-				{project.clients && (
-					<div className="project-clients">
-						<span className="project-clients-label">{ui.clients}</span>
-						<div className="panel-tags">
-							{project.clients.map((client) => (
-								<span className="panel-tag" key={client}>
-									{client}
-								</span>
-							))}
-						</div>
+			<section className="project-block">
+				<h2 className="project-heading">{ui.buildHeading}</h2>
+				{copy.buildLead && <p className="project-build-lead">{copy.buildLead}</p>}
+				<div className="project-stack">
+					<div className="panel-tags">
+						{project.stack.map((tech) => (
+							<span className="panel-tag" key={tech}>
+								{tech}
+							</span>
+						))}
 					</div>
-				)}
+				</div>
 			</section>
 
-			{/* Closing call to action. Deliberately back on the spine rather
-			    than in a box of its own: the result band above it is the
-			    page's loud moment, and a second bordered slab would fight
-			    it instead of following it. */}
+			{/* Hero and gallery share one container so the gap between the
+			    big shot and the row below it matches the gap inside that
+			    row, and all three read as a single block of screenshots. */}
+			<div className="project-shots">
+				<Shot
+					shot={project.hero}
+					alt={copy.heroAlt ?? `${project.name} screenshot`}
+					pendingLabel={ui.shotPending}
+					sizes="(max-width: 640px) 100vw, 1136px"
+				/>
+
+				{project.gallery.length > 0 && (
+					<div className="project-gallery">
+						{project.gallery.map((shot, index) => (
+							<Shot
+								key={shot.src ?? `pending-${index}`}
+								shot={shot}
+								alt={copy.shotAlts[index] || `${project.name} screenshot`}
+								caption={copy.shotCaptions[index]}
+								pendingLabel={ui.shotPending}
+								sizes="(max-width: 640px) 100vw, 568px"
+							/>
+						))}
+					</div>
+				)}
+			</div>
+
+			{/* Closing call to action, on the spine rather than in a box of
+			    its own: the result band is the page's one bordered slab. */}
 			<section className="project-block project-outro">
 				<h2 className="project-heading">{ui.outroHeading}</h2>
 

@@ -1,8 +1,7 @@
-/* Long-form case study, laid out on a spine: every text block hangs its
-   heading in a left gutter and keeps its prose in the column beside it,
-   while the screenshots break out to the full width of the frame. The
-   result band breaks the pattern on purpose: it is the one thing on the
-   page that gets a border, a background and the whole width to itself. */
+/* Long-form case study. It opens on a cover in the project's own colour
+   and the result band, both at full width, then settles on a spine: every
+   text block hangs its heading in a left gutter and keeps its prose in
+   the column beside it, and the screenshots break out again. */
 .project-detail {
 	/* Width of the heading gutter, shared by every block below so the
 	   body text lines up down the whole page. */
@@ -34,104 +33,140 @@
 	}
 }
 
-/* ---- masthead ---------------------------------------------------- */
+/* ---- cover ------------------------------------------------------- */
 
+/* Text on the left, the app running off the right and bottom edges. The
+   background comes from project-colors.css. Text is white at different
+   strengths, as the site's greys are too dark on some of the colours. */
 .project-header {
-	display: flex;
-	flex-direction: column;
-	gap: 22px;
+	display: grid;
+	grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+	column-gap: 44px;
+	/* Leaves the top of the result band in view on a 768px-high laptop,
+	   as a sign that the page goes on. */
+	min-height: 440px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.1);
 
-	.project-title-row {
+	@media (max-width: 900px) {
+		grid-template-columns: minmax(0, 1fr);
+		min-height: 0;
+	}
+
+	.project-header-text {
 		display: flex;
-		align-items: baseline;
-		flex-wrap: wrap;
-		gap: 16px;
+		flex-direction: column;
+		gap: 26px;
+		padding: 22px 0 36px 36px;
 
-		/* Mono, not the display face: Cinzel draws its lowercase as small
-		   capitals, so a deliberately lowercase brand like "ax3" can never
-		   render correctly in it. The name is also left untransformed, so
-		   it shows exactly as authored in projects.ts. */
-		.project-name {
-			margin: 0;
-			font-family: var(--gt-font-mono);
-			font-weight: 700;
-			font-size: clamp(34px, 6.4vw, 64px);
-			line-height: 1;
-			letter-spacing: 0.01em;
-			color: var(--gt-gold);
-			text-transform: none;
-			text-shadow: 0 0 34px rgba(201, 162, 39, 0.3);
-		}
-
-		.project-badge {
-			border: 1px solid var(--gt-iron);
-			padding: 4px 9px;
-			font-size: 12px;
-			letter-spacing: 0.16em;
-			color: var(--gt-text-muted);
-			text-transform: uppercase;
+		@media (max-width: 900px) {
+			gap: 20px;
+			padding: 20px 20px 28px;
 		}
 	}
 
-	.project-lede {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 18px var(--project-gutter);
-		align-items: start;
+	.project-back {
+		color: rgba(255, 255, 255, 0.75);
+
+		@media (hover: hover) {
+			&:hover {
+				color: #fff;
+			}
+		}
+	}
+
+	.project-name {
+		margin: 22px 0 0;
+		line-height: 1;
 
 		@media (max-width: 900px) {
-			grid-template-columns: minmax(0, 1fr);
+			margin-top: 12px;
+		}
+
+		img {
+			display: block;
+			max-width: 100%;
+			height: auto;
 		}
 	}
 
 	.project-tagline {
-		max-width: 52ch;
 		margin: 0;
 		font-size: clamp(17px, 1.5vw, 20px);
 		line-height: 1.5;
-		color: var(--gt-text-muted);
+		color: rgba(255, 255, 255, 0.9);
 	}
 
-	/* Compressed outcome for skim-readers who never reach the result
-	   band at the bottom. Green = the site's "live/success" accent. */
-	.project-stinger {
-		max-width: 52ch;
-		margin: 0;
-		padding-left: 14px;
-		border-left: 2px solid var(--gt-green);
-		font-size: clamp(15px, 1.25vw, 17px);
-		line-height: 1.55;
-		color: var(--gt-green);
-	}
-
-	/* Hairline base for the masthead, mirroring the one above the pager
-	   at the other end of the page. */
 	.project-meta-row {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 10px 12px;
-		padding-top: 20px;
-		border-top: 1px solid var(--gt-hairline);
 		font-size: 12px;
 		letter-spacing: 0.12em;
-		color: var(--gt-text-dim);
+		color: rgba(255, 255, 255, 0.75);
 		text-transform: uppercase;
 
-		.project-meta-sep {
-			color: var(--gt-iron);
+		.project-badge {
+			border: 1px solid rgba(255, 255, 255, 0.35);
+			padding: 4px 9px;
+			letter-spacing: 0.16em;
+			color: rgba(255, 255, 255, 0.85);
 		}
 
-		.project-meta-links {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 8px;
-			margin-left: auto;
+		.project-meta-sep {
+			color: rgba(255, 255, 255, 0.4);
+		}
 
-			@media (max-width: 640px) {
-				margin-left: 0;
-				width: 100%;
-			}
+		/* Always on their own line, as they rarely fit on the first. */
+		.project-meta-stats {
+			flex-basis: 100%;
+		}
+	}
+
+	.project-header-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: auto;
+	}
+
+	.project-cta {
+		border-color: rgba(255, 255, 255, 0.4);
+		color: #fff;
+
+		/* Solid, so it leads the two. */
+		&.project-cta--primary {
+			border-color: #fff;
+			background: #fff;
+			color: var(--gt-bg);
+		}
+
+		&.project-cta--offline {
+			color: rgba(255, 255, 255, 0.75);
+		}
+	}
+
+	.project-header-shot {
+		position: relative;
+		margin-top: 56px;
+
+		@media (max-width: 900px) {
+			aspect-ratio: 16 / 10;
+			margin: 0 0 0 20px;
+		}
+
+		/* Out of the flow, so the text alone sets the cover's height. */
+		img {
+			position: absolute;
+			inset: 0;
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: var(--project-focus, left top);
+			border-radius: 8px 0 0 0;
+			box-shadow: 0 14px 50px rgba(0, 0, 0, 0.6);
 		}
 	}
 }
@@ -189,7 +224,7 @@
 
 		/* Whole shot, never cropped: the frame takes the image's shape
 		   instead of the image being cut to fit a fixed one. Unfiltered
-		   too, unlike the .project-thumb cards on the projects grid: there
+		   too, unlike the .project-cover-shot images on the projects grid: there
 		   the screenshots are texture, here they are the evidence for
 		   everything the copy claims. */
 		img {
@@ -223,7 +258,7 @@
 	}
 }
 
-/* One uniform gap between every screenshot, hero included. */
+/* One uniform gap between every screenshot. */
 .project-shots {
 	display: flex;
 	flex-direction: column;
@@ -393,9 +428,8 @@
 
 /* ---- the result: the page's focal point -------------------------- */
 
-/* Deliberately off the spine: everything above is indented behind a
-   heading gutter, so the one block that runs edge to edge reads as the
-   page's conclusion without having to shout. */
+/* Straight after the cover, for people who read nothing else. The only
+   bordered slab on the page, and off the spine the story follows. */
 .project-result {
 	position: relative;
 	display: grid;
@@ -444,6 +478,22 @@
 		line-height: 1.35;
 		color: var(--gt-gold);
 		text-shadow: 0 0 24px rgba(201, 162, 39, 0.18);
+	}
+
+	.project-result-main {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	/* The second fact worth knowing, in the site's "live/success" green. */
+	.project-stinger {
+		margin: 0;
+		padding-left: 14px;
+		border-left: 2px solid var(--gt-green);
+		font-size: clamp(15px, 1.25vw, 17px);
+		line-height: 1.55;
+		color: var(--gt-green);
 	}
 
 	.project-result-body {
@@ -514,6 +564,12 @@
 		color: var(--gt-gold);
 		white-space: nowrap;
 		transition: color 0.15s ease;
+
+		/* The longest address is wider than the smallest phones. */
+		@media (max-width: 400px) {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
 
 		@media (hover: hover) {
 			&:hover {
