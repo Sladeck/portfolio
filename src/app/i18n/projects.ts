@@ -392,20 +392,20 @@ type CopyBySlug = Record<string, ProjectCopy>;
 const EN_COPY: CopyBySlug = {
 	guidance: {
 		tagline:
-			"Ask Claude what spacing to use, then ask again in a new session: you get a different number and no source. GUIdance gives Claude the published design and accessibility rules I kept looking up, and makes it cite them.",
+			"An open-source Claude plugin that gives it published design and accessibility rules to work from, with their sources.",
 		stinger:
-			"Tested on 12 projects with known problems planted in them: Claude alone finds and fixes 69 to 87%, with GUIdance 97 to 100%. Same model, same files, same tools.",
+			"On 12 test projects with known problems planted in them, Claude finds and fixes 69 to 87% on its own, and 97 to 100% with GUIdance, using the same model, files and tools.",
 		buildLead:
-			"Plain Markdown, no scripts, no server. Claude reads the rules, your theme and your global CSS before touching anything, then works from them.",
+			"It's plain Markdown, with no scripts and no server. Claude reads the rules, the project's theme and its global CSS before changing anything.",
 		goal: [
-			"How much space between sections? Which corner radius? Is 14px fine for body text? Does this grey pass contrast on that blue? The answers exist, spread across WCAG, Apple, Material 3, Baymard, GOV.UK and years of usability research. Ask an AI agent, though, and you get a plausible number that changes from one run to the next, with no source.",
-			"GUIdance puts those rules in one place, ranked by evidence: WCAG 2.2 first, then Apple, Material 3, Baymard, GOV.UK and large studies, then Nielsen Norman Group and smaller sources. Where sources disagree, it settles the conflict. Every rule says when it's fine to break it, and anything without a source is labelled as judgment.",
-			"It doesn't decide your taste. It's not a UI kit: no components, no templates, no colours of its own. You choose the density, the shape and the brand colour, it writes the matching tokens in your stack (from plain CSS and Tailwind to MUI, shadcn/ui, SwiftUI and Jetpack Compose) and keeps Claude consistent with them. Choices you make, including rules you decide to break, are saved and respected from then on.",
+			"I kept looking up the same things when working on interfaces, like how much space to leave between sections or whether a grey passes contrast on a blue. The answers are published, but they are spread across WCAG, Apple, Material 3, Baymard, GOV.UK and years of usability research. When I asked Claude instead, I got a plausible number that changed from one session to the next, without a source.",
+			"GUIdance puts those rules in one place, ranked by how solid the evidence is. WCAG 2.2, the web accessibility standard, comes first, then Apple, Material 3, Baymard, GOV.UK and large studies, then Nielsen Norman Group and smaller sources. When sources disagree it settles the conflict, every rule says when it's fine to break it, and anything without a source is labelled as judgment.",
+			"It isn't a UI kit, so there are no components, templates or colours in it. The density, the shape and the brand colour are chosen for each project, and GUIdance writes the matching design tokens for the stack in use, from plain CSS and Tailwind to SwiftUI and Jetpack Compose. Those choices are saved and respected afterwards, including the rules a project decides to break.",
 		],
 		role: [
-			"I designed and built it on my own: the scope, the rule set across 16 topics, how sources are weighted and conflicts resolved, the commands and what each one is allowed to change, and when it should stop and ask instead of guessing.",
-			"Most of the work was testing. I built a testbed of small projects across HTML, Next.js, MUI, shadcn/ui, Vue and Expo, each with problems planted in it and an answer key, then scored more than 200 runs. Every miss led to a fix and a rerun.",
-			"The benchmark is public, limits included: three runs per side, the lowest and highest scores, the problems it still misses, and the cost, 2 to 17 times more tokens per task. It's MIT-licensed, installs in one line in Claude Code, and works in the Claude desktop and web apps.",
+			"I designed and built it on my own, from the scope and the rules across 16 topics to how sources are weighted and what each command is allowed to change. I also had to decide when it should stop and ask a question instead of guessing.",
+			"Most of the work was testing. I made small projects in HTML, Next.js, MUI, shadcn/ui, Vue and Expo, planted problems in them with an answer key, then scored more than 200 runs. Each time it missed something I fixed it and ran the test again.",
+			"The benchmark is public, including the parts that don't look good, like the problems it still misses and a cost of 2 to 17 times more tokens per task. It covers three runs per side, with the lowest and highest scores. The plugin is under the MIT licence, installs in one line in Claude Code, and also works in the Claude desktop and web apps.",
 		],
 		roleOwned: [
 			"Concept and scope",
@@ -419,15 +419,15 @@ const EN_COPY: CopyBySlug = {
 		],
 		roleTeam: ["Claude Code"],
 		resultLead:
-			"UI rules an agent cites instead of guessing, so the same question gets the same answer, with its source, every time.",
+			"The same design question now gets the same answer, with its source.",
 		resultBody: [
-			"Built and published in under two weeks, now at version 1.15. The main gain isn't new knowledge, it's consistency. Without GUIdance, Claude's results depend on which files it happens to open: the same landing-page review scored 19.5 or 54 out of 55 depending on whether it read the stylesheet. GUIdance always reads the theme and global CSS first, and every finding comes with its rule and source.",
-			"It complements other tools rather than replacing them: Impeccable for visual taste, axe or Lighthouse for automated checks in CI, GUIdance to keep what Claude builds consistent and accessible.",
+			"I built and published it in under two weeks, and it is now at version 1.15. The main gain is consistency, because without it Claude's results depend on which files it happens to open. The same landing page review scored 19.5 or 54 out of 55 depending on whether it had read the stylesheet, so GUIdance always reads the theme and the global CSS first.",
+			"It works next to other tools rather than replacing them, like Impeccable for visual taste, and axe or Lighthouse for automated checks in CI.",
 		],
 		outroLead:
-			"Want a second look at your interface? Send me a message, especially if it needs checking against rules you can verify.",
+			"Building and reviewing interfaces is also part of my freelance work.",
 		outroPartner:
-			"Or try GUIdance on your own project, it's free and open source:",
+			"GUIdance is free and open source:",
 		heroAlt:
 			"The GUIdance logo, a bracketed square, with the line Design rules with sources, for Claude, and its sources: WCAG 2.2, Material 3, Apple, Baymard, GOV.UK and NN/g.",
 		shotCaptions: [],
@@ -438,21 +438,21 @@ const EN_COPY: CopyBySlug = {
 	},
 	portkeep: {
 		tagline:
-			"Every dev server on your machine in one list, started and stopped in one click, by you or by the AI agent you work with.",
+			"A desktop app that puts all the dev servers of a machine in one list, where a developer or an AI agent can start and stop them.",
 		stinger:
-			"An agent on its own starts a server, waits, then rereads the log to see if it's up. With PortKeep it asks once and gets one line per service when all of them are ready.",
+			"On its own, an agent starts a server, waits, then rereads the log to see if it's up. With PortKeep it asks once and gets one line per service when all of them are ready.",
 		buildLead:
-			"A Rust core in a native window. On a Mac with Apple silicon it's 6 MB to download and 13 MB installed, because it uses the system's browser engine instead of bringing its own. Your services live in a plain TOML file you can edit in the app or by hand.",
+			"The core is written in Rust and runs in a native window. It uses the system's browser engine instead of shipping its own, which keeps it at 6 MB to download and 13 MB installed on an Apple silicon Mac. The services are kept in a plain TOML file that can be edited in the app or by hand.",
 		goal: [
-			"One web project often means a database in Docker, an API and a frontend, each in its own terminal tab. With a few projects open, I was searching through ten tabs to know what was running, what had failed and which program held the port.",
-			"AI agents add to it. They start servers too, in terminals you don't see, then spend time and tokens rereading logs to find out whether anything is up.",
-			"PortKeep is one list for both. You see what your agent started, and it sees what you started. Start a project and its services come up in order: the API waits for the database, the frontend waits for the API. If one fails, the error is right under its name. Set a memory limit, and the servers you used least recently are stopped to stay under it.",
+			"A web project often means a database in Docker, an API and a frontend, each in its own terminal tab. With a few projects open, I was going through ten tabs to find out what was running, what had failed and which program was holding the port.",
+			"AI agents made it worse, as they also start servers, in terminals I don't see.",
+			"With PortKeep, the agent and I use the same list, so I see what the agent started and it sees what I started. The services of a project start in order, with the API waiting for the database and the frontend waiting for the API, and if one fails the error shows right under its name. When a memory limit is set, the servers used least recently are stopped to stay under it.",
 		],
 		role: [
-			"This one I directed rather than wrote: Claude Code wrote the Rust and the interface. What PortKeep does, what it refuses to do and what it looks like were my calls.",
-			"The strictest ones are about the agent. It gets five tools: status, start, stop, restart and logs. They reach only the services you listed, none of them runs any other command, and you can hide a service from them. Replies are short plain text, because an agent pays for every line it reads.",
-			"The window took about thirty drafts. In the early versions groups sat apart from the list, and I wanted one list where the servers of a project stay together. The draft I kept has that list on the left, what you open from it on the right, and settings edited in place, in a dark and a light theme.",
-			"Then came what turns a tool into a product: updates from inside the app, each checked against a signature before it installs, builds for macOS, Windows and Linux from a single tag, and a website where the window at the top is the real interface, running on two made-up projects. No account, no analytics, no crash reports.",
+			"I directed this project and Claude Code wrote it, both the Rust and the interface. I decided what PortKeep does, what it refuses to do and what it looks like.",
+			"I was strictest about what the agent can do. It gets five tools (status, start, stop, restart and logs) that only reach the listed services and can't run any other command, and a service can be hidden from it. The replies are short plain text, since an agent pays for every line it reads.",
+			"The window took about thirty drafts. In the early ones the groups were separate from the list, and I wanted a single list where the servers of a project stay together. I ended up with that list on the left, whatever is opened from it on the right, and settings that are edited in place, in a dark and a light theme.",
+			"After that came everything around the app. It can be updated from inside, with the signature checked before anything installs, and a single tag builds it for macOS, Windows and Linux. The window at the top of PortKeep's website is the real interface, running on two made-up projects. There is no account, no analytics and no crash reports.",
 		],
 		roleOwned: [
 			"Concept, scope and priorities",
@@ -466,42 +466,42 @@ const EN_COPY: CopyBySlug = {
 		],
 		roleTeam: ["Claude Code (Rust core, interface and website)"],
 		resultLead:
-			"One list that says what is running and what failed, for the developer and for the agent working beside them.",
+			"The dev servers are now in one place, including the ones the agent starts.",
 		resultBody: [
-			"Version 0.1.0 was tagged within five days of the first commit, with more than 200 automated tests. On my Mac the app takes about 100 MB of memory, window included, measured after 16 hours with six services and not counting what those services use.",
-			"It's young, and it says so. It's tested on macOS; the Windows and Linux builds are new and not tested yet, and on Windows the memory limit doesn't count plain processes yet. The README lists the known gaps, so you don't have to find them yourself.",
+			"Version 0.1.0 was tagged within five days of the first commit, with more than 200 automated tests. On my Mac the app takes about 100 MB of memory with its window, measured after 16 hours with six services and without counting what those services use.",
+			"It is still young. It's tested on macOS, but the Windows and Linux builds are new and not tested yet, and on Windows the memory limit doesn't count plain processes yet. The known gaps are listed in the README.",
 		],
 		outroLead:
-			"Is there a tool your team keeps wishing it had? Send me a message and we'll work out the smallest version worth building.",
+			"I also build internal tools for companies, as a freelancer.",
 		outroPartner:
-			"Or try PortKeep on your own projects, it's free and open source:",
+			"PortKeep is free and open source:",
 		heroAlt:
 			"The PortKeep window: dev servers grouped by project on the left, and the settings and live log of the selected one on the right.",
-		shotCaptions: ["finding your projects", "staying under a memory limit"],
+		shotCaptions: ["finding projects", "staying under a memory limit"],
 		shotAlts: [
 			"The Add services screen of PortKeep: the services found in two project folders, each with its command and port, and a server already running outside the app.",
 			"PortKeep after it stopped a service to stay under a memory limit: a notice says which one, how much memory it freed and that it was used least recently.",
 		],
 		metaTitle: "PortKeep",
 		metaDescription:
-			"A free, open-source desktop app in Rust that starts, stops and watches your local dev servers, and lets an AI agent do the same through five MCP tools.",
+			"A free, open-source desktop app in Rust that starts, stops and watches local dev servers, and lets an AI agent do the same through five MCP tools.",
 	},
 	"hikari-atlas": {
 		tagline:
-			"An atlas of Japan drawn only with light, where every picture comes from real scientific data.",
+			"An atlas of Japan drawn only with light, made from real scientific data.",
 		stinger:
-			"Ten subjects, from Mount Fuji to the country at night, each in its own colour of light. Every chapter animates its data live, explains how it was drawn, and ends in free wallpapers.",
+			"Ten chapters, from Mount Fuji to the country at night, with 45 free wallpapers.",
 		goal: [
-			"On an OLED screen a black pixel is not dark, it is off. Hikari Atlas is built on that idea: Japan drawn only with light, where everything that is not data stays switched off. I wanted to take the country I lived in for eight years and see how much of it could be told with real data alone, one subject at a time, each in its own colour.",
-			"Japan is an unusually good subject for it. It shakes, erupts, floods and blooms on a schedule, and its agencies publish all of it. Each chapter shows a different side of it: the earthquakes trace the plate boundaries without a single line of coast, the rivers draw the islands by themselves, the sakura and autumn fronts cross them with the seasons, and the railways and the night lights show where people live.",
-			"The other goal was the one behind The Obsidian Table, pushed further: see how far I could get by directing an AI agent on something I could not have built alone, in fields I did not know. Seismology, hydrology, tsunami simulation and seasonal phenology were not on my CV, and I wanted to understand how each picture was made, not just to own it.",
+			"On an OLED screen a black pixel is switched off. Hikari Atlas draws Japan with light only and leaves off everything that isn't data. I lived there for eight years, and I wanted to see how much of the country could be told with real data alone.",
+			"Japan is a good subject for this because it has earthquakes, eruptions, floods and cherry blossoms, and its agencies publish the data on all of it. The earthquakes end up tracing the plate boundaries without any coastline being drawn, the rivers draw the islands, and the railways and night lights show where people live.",
+			"I also wanted to see how far I could get by directing an AI agent on something I couldn't have built alone. I had no background in seismology, hydrology or tsunami simulation, and I wanted to understand how each picture was made.",
 		],
 		role: [
-			"This one I directed rather than wrote. Claude Code wrote most of the code, the Vue site and the Python pipeline behind the images alike. What it should be, what it should look like and whether each picture was true were my calls.",
-			"The concept, the scope and the art direction: ten chapters, one subject each, each with its own colour of light, and a front page built as a station departure board where every row rebuilds the same 36,000 points of light into that chapter's scene. Choosing which datasets deserved a chapter, and which did not, was most of the editorial work.",
-			"The rest was checking. Every figure on the site is computed from the data, and a number that does not come out of a dataset does not go on the page. The errors worth catching were the quiet ones: the 3D Fuji was 3.2 times too steep for a while and looked perfectly fine. Approximations stay, but they are stated, like the simplified source of the 2011 tsunami or the doubled depth of the 3D plates.",
-			"The whole site exists in English and Japanese, one language at a time. Animations pause off-screen, honour reduced motion and fall back to still images without WebGL, and every wallpaper ships in a desktop (3840×2160) and a phone (1290×2796) version.",
-			"It runs on the same server as this portfolio and The Obsidian Table: a static build served by nginx in Docker, behind the Traefik already there, with no database and no secrets. I also settled the licences: noncommercial for the code, CC BY-NC for the images, and every data provider credited under its own terms.",
+			"Claude Code wrote most of the code, for the Vue site as well as the Python pipeline behind the images, and I directed it. The scope and the look of the site were my decisions, and I checked whether each picture was true to its data.",
+			"I set the scope and the art direction, with ten chapters that each have one subject and one colour of light. The front page is a station departure board where each row turns the same 36,000 points of light into the scene of its chapter. Most of the editorial work was choosing which datasets deserved a chapter and which didn't.",
+			"Every figure on the site is computed from the data. The errors I had to look out for were the ones that seemed fine, like the 3D Fuji, which was 3.2 times too steep for a while. Some approximations remain and the site says so, for example the simplified source of the 2011 tsunami or the doubled depth of the 3D plates.",
+			"The whole site is in English and Japanese. Animations pause off-screen, respect the reduced motion setting and fall back to still images without WebGL, and each wallpaper comes in a desktop (3840×2160) and a phone (1290×2796) version.",
+			"It runs as a static build on the same server as this portfolio, without a database. The code is under a noncommercial licence, the images are under CC BY-NC, and each data provider is credited under its own terms.",
 		],
 		roleOwned: [
 			"Concept, scope and the ten chapters",
@@ -517,12 +517,13 @@ const EN_COPY: CopyBySlug = {
 			"Claude Code (Vue site and Python render pipeline)",
 		],
 		resultLead:
-			"Japan drawn in ten chapters of light, live at hikari-atlas.com, with 45 wallpapers anyone can download for free.",
+			"All ten chapters are live at hikari-atlas.com.",
 		resultBody: [
-			"From Mount Fuji to Japan at night, each chapter has a live animation, a gallery and a section on how it was made and from which sources. Ninety PNG files, desktop and phone, every unlit pixel exactly #000000. It also shows how I work with AI: the agent writes the code quickly, and the hard part, knowing whether the result is right, stays mine.",
+			"Each chapter has a live animation, a gallery and a section on how it was made and from which sources. The wallpapers come to ninety PNG files, where every unlit pixel is exactly #000000.",
+			"It also shows how I work with AI, with the agent writing the code quickly and me checking that the result is right, which is the harder part.",
 		],
 		outroLead:
-			"Convinced? Send me a message about your project, especially if it starts with data nobody has made readable yet.",
+			"As a freelancer, I'm also available for projects that start from raw data.",
 		shotCaptions: [
 			"the earthquakes chapter, live",
 			"a wallpaper and its downloads",
@@ -538,20 +539,19 @@ const EN_COPY: CopyBySlug = {
 	},
 	"the-obsidian-table": {
 		tagline:
-			"A restaurant review site I designed, built and still write, and the reason I run my own server.",
+			"My restaurant review site. I designed it, built it, and still write the reviews.",
 		stinger:
-			"It started as a joke among friends. It ended as the machine this portfolio is served from.",
+			"Each restaurant gets four separate scores, for quality, atmosphere, price and service.",
 		goal: [
-			"My friends called me picky. What I am picky about is the whole thing being right: good ingredients, cooked properly, star on the door or not. Over the years the joke turned into an actual rating system, and eventually into somewhere to put it.",
-			"There were two things I wanted to practise on it. Vue was the first: I work in React and Next.js and had never shipped anything in Vue, and reading about a framework is not the same as living with its decisions for two months. The second was building alongside an AI agent. Every team is asking how far it can be trusted right now, and I wanted a real project to form an opinion on rather than a demo.",
-			"Then it had to actually be online, which meant a server. That turned out to be the part with the longest tail.",
+			"My friends called me picky about restaurants. Over the years the joke turned into a rating system, and I made a site to put it on. I also used the project to learn Vue and to try building with an AI agent.",
+			"I work in React and Next.js and had never shipped anything in Vue. Living with its decisions for two months on a real project taught me things I wouldn't have learned by reading about it.",
+			"As for the AI agent, every team is asking how far it can be trusted, and I wanted to form my own opinion by using one on a real project.",
 		],
 		role: [
-			"Everything here is a decision I made, including the ones about what not to write myself.",
-			"The design is mine and so is roughly seventy percent of the frontend, hand-written in Vue and TypeScript. The product thinking is mine too: four separate scores instead of one, because a single number never fairly describes a meal, and a review split along the same four axes so a low score always says which part it came from.",
-			"The database schema and the API I built by directing Claude Code, on purpose. The interesting part was not the generation, it was everything after it: reading code you did not write but do own, deciding where it was wrong, and staying responsible for something that has to keep running. That is a different skill from writing it yourself and it is the one worth having now.",
-			"Getting it online is what made me rent a server, and I set the machine up from nothing: Linux, dependencies, user accounts, SSH access, pulling and installing the repo, then the domain and DNS through Cloudflare, and Docker behind Traefik with automatic certificates. That box now serves this portfolio as well.",
-			"The admin side is a login with a TOTP second factor and rate limiting on both steps, and photos are resized in the browser before they are ever uploaded.",
+			"I designed the site and wrote about 70% of the frontend by hand, in Vue and TypeScript. I built the database and the API by directing Claude Code, and I set up the server it runs on.",
+			"I chose four scores instead of one because a single number never describes a meal fairly. The review is split the same way, so it's always clear where a low score comes from.",
+			"I used an AI agent for the backend on purpose. Generating the code was only the start, because I then had to read code I hadn't written, decide where it was wrong, and stay responsible for something that has to keep running.",
+			"I rented a server to put the site online and set it up from nothing, with Linux, user accounts, SSH access, the domain and DNS through Cloudflare, and Docker behind Traefik with automatic certificates. The admin login has a second factor and rate limiting on both steps, and photos are resized in the browser before they are uploaded.",
 		],
 		roleOwned: [
 			"Product concept and the four-axis rating system",
@@ -566,12 +566,12 @@ const EN_COPY: CopyBySlug = {
 		],
 		roleTeam: ["Claude Code (database and API)"],
 		resultLead:
-			"A joke among friends became a live product, on a server I set up myself and now run this portfolio from.",
+			"The site is live, and its server now runs this portfolio too.",
 		resultBody: [
-			"It has been up since July 2026: a Vue frontend I designed and mostly wrote, an API and database I built by directing an AI agent, and infrastructure I put together from an empty Linux box up to the TLS certificates. Two things I had never done before, a framework and a way of working, learned on something real enough that it has to stay up. The reviews are still mine to write.",
+			"It has been online since July 2026. I came out of it with a second frontend framework, and with the opinion that the real work with an AI agent is reviewing its code and staying responsible for it.",
 		],
 		outroLead:
-			"Convinced? Send me a message about your project. I have a soft spot for the ones that start as an idea nobody has scoped yet.",
+			"I work on other people's ideas too, as a freelancer, even when nothing is scoped yet.",
 		shotCaptions: ["a review", "the g-scale breakdown"],
 		shotAlts: [
 			"A restaurant review on The Obsidian Table: the name in Japanese, a score out of ten, a photo carousel and the written impression.",
@@ -583,22 +583,22 @@ const EN_COPY: CopyBySlug = {
 	},
 	ax3: {
 		tagline:
-			"Manzanita's SaaS platform that turns real neuroscience research into marketing decisions.",
+			"Manzanita's SaaS platform, which turns neuroscience research into marketing decisions.",
 		stinger:
-			"Now licensed by a major international consulting firm, which delivers the results to its own clients.",
+			"It is licensed by a major international consulting firm, and has had a single outage in five years of production.",
 		goal: [
-			"The science that explains why people actually buy is buried in academic literature almost nobody outside a research team can reach, let alone put to work. The first challenge had nothing to do with software: the team worked through hundreds of research papers to extract the calculations that turn a set of answers into a reliable personality profile.",
-			"From those profiles, ax3 clusters an audience into groups by personality, surfaces the psychological traits behind each cluster, and shows a brand which of those traits can be used to trigger action. That is the product: not a survey tool, but a way to understand who you are talking to and what actually moves them.",
-			"The second challenge was making that legible. Psychometric output is dense and easy to misread, and a marketing team acting on a cluster it has misunderstood does real damage. Years of iteration went into it, and not only into the interface: the harder problem was finding a way to present psychometric data so clients read their clusters correctly and could act on them with confidence.",
-			"My goal was to understand all of it well enough to build the platform around it, and to bridge three teams that did not naturally speak the same language: data science, psycom (psychology and communication), and marketing. All of it while handling personal, sensitive data responsibly.",
+			"There is a lot of research on why people buy, but it sits in academic papers that few people outside a research team can reach. Manzanita's team went through hundreds of them to extract the calculations that turn a set of answers into a reliable personality profile. My goal was to understand all of it well enough to build a platform around it.",
+			"From those profiles, ax3 groups an audience into clusters by personality. It shows a brand the psychological traits behind each cluster, and which of them can be used to trigger action.",
+			"The harder problem was presenting the results. Psychometric data is dense and easy to misread, and a marketing team acting on a cluster it has misunderstood can do real damage. It took years of iteration to find a way to show it so that clients read their clusters correctly and could act on them with confidence.",
+			"I also worked between three teams (data science, psychology/communication and marketing) that didn't naturally speak the same language. And since the platform holds personal, sensitive data, that data had to be handled responsibly.",
 		],
 		role: [
-			"I led ax3 from its first prototype to production and stayed its sole driver for eight years: six of them solo, the last two alongside a junior developer I mentored. The neuroscience and psychometric research came from Manzanita's science team. Everything that turned it into a product was mine.",
-			"Most days were spent writing code, but the part that made the product possible happened between the teams. I had to learn enough data science, psycom, and marketing to push back on each of them, then turn the result into something software could actually do. Getting the psychometrics right was not optional: a clean interface over a wrong calculation is worse than no product at all.",
-			"On a team this size design and engineering were the same job, which is why the design system and the frontend that implemented it were built together. I designed the whole product in Figma, from brand guidelines and a component system through to prototypes, and rebuilt the way results are presented many times over as we learned where clients misread them. I worked directly with the neuroscience team to understand what each metric meant before deciding how to show it.",
-			"On the engineering side I owned the architecture end to end: the Django and PostgreSQL backend, the data model behind the assessments and the clustering, the Next.js and TypeScript frontend, and every integration the platform runs on, including Stripe for payments, AWS S3 for sensitive data, and OpenAI and Imagen for generated content.",
-			"I ran the infrastructure myself: a Linux server with NGINX, DNS and SSL across several domains through Cloudflare, and S3 for the personal data the platform holds. Because that data is sensitive, security was part of the product rather than an afterthought: application security, plus the company's Information Security Policy and disaster recovery plan.",
-			"The rest was people. I owned the roadmap and release scope in Jira, mentored a junior developer and a run of design and development interns, and sat in front of clients myself to explain how the platform works and to understand what they actually needed from it.",
+			"I took ax3 from its first prototype to production and led it for eight years, six of them solo and the last two with a junior developer I mentored. The neuroscience and psychometric research came from Manzanita's science team, and I was in charge of turning it into a product.",
+			"I spent most of my days writing code, but I also had to learn enough data science, psychology and marketing to push back on each team, and to turn what they gave me into something software could do. The calculations had to be right first, since everything shown to clients depended on them.",
+			"I designed the whole product in Figma, including the brand guidelines, the component system and the prototypes. I worked with the neuroscience team to understand what each metric meant before deciding how to show it, and I reworked the way results are presented many times.",
+			"On the engineering side I was responsible for the whole architecture, with a Django and PostgreSQL backend, a Next.js and TypeScript frontend, and the data model behind the assessments and the clusters. I also handled the integrations, including Stripe for payments, AWS S3 for sensitive data, and OpenAI and Imagen for generated content.",
+			"I ran the infrastructure too, a Linux server with NGINX, and Cloudflare for the DNS and SSL of several domains. Because of the sensitive data, I was also responsible for application security, the company's Information Security Policy and its disaster recovery plan.",
+			"The rest of the job was with people. I managed the roadmap and the release scope, mentored a junior developer and a number of design and development interns, and met clients myself to explain how the platform works and understand what they needed from it.",
 		],
 		roleOwned: [
 			"Product roadmap and release scope (Jira)",
@@ -622,14 +622,14 @@ const EN_COPY: CopyBySlug = {
 			"Company management",
 		],
 		resultLead:
-			"Research that only specialists could read became a product a global consulting firm now puts in front of its own clients.",
+			"A global consulting firm now uses it with its own clients.",
 		resultBody: [
-			"Eight years, many design iterations, and one constant: making psychometric data legible without making it wrong. What began as a Django prototype became a production SaaS running on its own infrastructure, serving brand work in English and Japanese: around 200,000 user profiles processed across 95+ psychological traits, 25 client analyses, and a single outage in five years of production.",
+			"ax3 started as a Django prototype and became a SaaS in production on its own infrastructure, used for brand work in English and Japanese. In total, around 200,000 user profiles have been processed across more than 95 psychological traits, and the platform has been used for 25 client analyses.",
 		],
 		outroLead:
-			"Convinced? Send me a message about your own project and we will work out how I can help.",
+			"I take on this kind of work as a freelancer, from a first prototype to a platform in production.",
 		outroPartner:
-			"Questions about ax3 itself, or a partnership around the platform? Ask me, or go straight to the source:",
+			"For questions about ax3 itself, or a partnership around the platform:",
 		shotCaptions: ["project analytics", "generated brief"],
 		shotAlts: [
 			"The analytics tab of an ax3 project: people and posts analysed, the source terms that drew the most engagement, how the audience splits into four clusters, and sentiment per term.",
@@ -637,24 +637,23 @@ const EN_COPY: CopyBySlug = {
 		],
 		metaTitle: "ax3",
 		metaDescription:
-			"Manzanita's SaaS platform bridging neuroscience and marketing, led from prototype to production over eight years.",
+			"Manzanita's SaaS platform bridging neuroscience and marketing, taken from first prototype to production and led for eight years.",
 	},
 	manzanita: {
 		tagline:
-			"Manzanita's public site, rebuilt in English and Japanese, and the first project I handed over end to end.",
+			"The public site of Manzanita, the Tokyo company behind ax3, in English and Japanese. It was built by a junior developer I mentored.",
 		stinger:
-			"The developer who built it went from features inside ax3 to taking a whole site from first frame to running service.",
+			"It has been live in both languages since 2023, and it brings in the enquiries it was built for.",
 		goal: [
-			"Manzanita's old site had stopped representing the company. The rebuild had one job: explain Gen3 marketing to someone who had never heard of it, clearly enough that they write in at the end. Understanding first, enquiries second.",
-			"It had a second goal that had nothing to do with the site. Until then the junior developer on my team had only built features inside ax3, always within an architecture someone else had already settled. He needed one project he could take end to end, from the first design frame to a service running on the server. A public marketing site was the right size for that: real stakes and a real deadline, but a scope he could hold in his head.",
-			"English and Japanese was the hard part. The site is one long page of marketing copy, and Japanese runs at a completely different length and density. Every section had to hold its shape in both, which is the kind of constraint you only learn by hitting it.",
+			"Manzanita's old site no longer represented the company. The new one had to explain Gen3 marketing to someone who had never heard of it, clearly enough that they would write in at the end.",
+			"It was also a way to train the junior developer on my team. Until then he had only built features inside ax3, in an architecture someone else had already decided, and he needed a project he could take from the first design to a running service. A public site was the right size for that, with a real deadline but a scope he could keep in his head.",
+			"The hard part was having two languages. The site is one long page of marketing copy, and Japanese runs at a completely different length and density, so every section had to hold up in both.",
 		],
 		role: [
-			"I did not write most of this site. That was the point, and my job was to make sure it came out right anyway.",
-			"We designed it as a pair. He took the copy from the marketing team and we worked through what each section had to say, and in what order, before any of it became a page. I reviewed the structure: what belongs at the top, which section follows which, where the argument loses a reader. Then the details, spacing consistency from section to section, accessibility problems he had not run into before, and the layouts that work in English and fall apart in Japanese.",
-			"Feedback ran in rounds. Mine first, then the whole company: marketing on the message, everyone on whether the site actually did the job it was built for. He rewrote against that feedback rather than against my opinion, which is a different and more useful thing to learn.",
-			"Where I did put hands on was the deployment, because he had never done one. We went through it together: a release branch in the repo, then onto the Linux server, pull, install, a Python virtual environment for the small Django service behind the contact form, a service for the Next.js app, and NGINX in front of both. He drove, I explained why each step existed.",
-			"Since launch it has been maintenance rather than development: keeping it up, and watching the dependencies for anything that needs patching.",
+			"I was the tech lead and mentor on this project. The junior developer wrote most of the site. We designed it together, I reviewed his work, and we did the deployment together.",
+			"Before building any page we went through what each section had to say and in what order. He got the copy from the marketing team and I reviewed the structure, then the details, like the spacing, some accessibility problems he hadn't run into before, and layouts that worked in English and fell apart in Japanese.",
+			"The feedback came in rounds, first from me, then from the whole company, with marketing looking at the message and everyone looking at whether the site did its job. I think working through all of it was more useful to him than following my opinion.",
+			"He had never deployed anything, so we went through it together on the Linux server, with the Next.js app, a small Django service for the contact form, and NGINX in front of both. He did the steps and I explained what each one was for.",
 		],
 		roleOwned: [
 			"Section structure, hierarchy and order",
@@ -672,12 +671,12 @@ const EN_COPY: CopyBySlug = {
 			"Company-wide review",
 		],
 		resultLead:
-			"A developer who had only ever built features inside ax3 took a whole site from the first design frame to a running service.",
+			"The junior developer took a whole site from design to production.",
 		resultBody: [
-			"The site has been live in English and Japanese since 2023 and is what Manzanita points people at: one page that explains Gen3 from nothing and ends in a contact form, and it brings in the enquiries it was built for. It has needed maintenance since, not development.",
+			"It's the page Manzanita sends people to. It explains Gen3 from nothing and ends in a contact form. Since the launch it has needed maintenance, but no further development.",
 		],
 		outroLead:
-			"Convinced? Send me a message about your project, whether you need it built or someone to make sure it gets built right.",
+			"As a freelancer I can build a site like this one, or support the team building it.",
 		shotCaptions: ["the gen3 case study, english", "the same section, japanese"],
 		shotAlts: [
 			"The Gen3 case study section of Manzanita's site in English: a national fitness chain, a 5x CTR increase across 3.3 million impressions.",
@@ -689,19 +688,19 @@ const EN_COPY: CopyBySlug = {
 	},
 	cominauv: {
 		tagline:
-			"A five-page bilingual site for an amethyst quarry, built by hand from a brand guide drawn for print.",
+			"A five-page site for an amethyst quarry, in French and English, built by hand from a brand guide made for print.",
 		stinger:
-			"No dependencies to update, no build to rerun, no framework to migrate off. There is nothing in it that can rot.",
+			"All five pages are hand-written, and there is nothing in them to keep up to date.",
 		goal: [
-			"A design studio had already produced the brand guide: a display face, a green accent, diagonal section cuts, and a geometric crystal mark. My job was to turn that into a working website without a designer to hand it back to and without changing anything they had decided.",
-			"The client set one hard constraint: as little JavaScript as possible. So there is no framework, no build step and not a single .js file on the site. What logic exists is a handful of inline blocks, a mobile menu, a size switcher on the product cards, the copyright year.",
-			"The site had to carry a real sales job. Six sections of it explain the quarry, the products and the visits, in French, with the front page and the visits page also in English, and end on a page aimed squarely at investors.",
+			"A design studio had already made the brand guide, with a display typeface, a green accent, diagonal section cuts and a geometric crystal mark. I had to turn it into a working website without changing anything they had decided, and without a designer to go back to.",
+			"The client wanted as little JavaScript as possible, so I used no framework and no build step, and there isn't a single .js file on the site. The only scripts are a few inline blocks for the mobile menu, the size switcher on the product cards and the copyright year.",
+			"The site had a sales job to do. Six sections explain the quarry, the products and the visits, and end on a page for investors. It is in French, with the front page and the visits page also in English.",
 		],
 		role: [
-			"Everything on the web side was mine: the whole layout, every page, both languages, all of it written by hand.",
-			"The interesting part was translating a print-minded brand guide into something that behaves. Diagonal section edges that hold at any width, a display face that stays readable down to a phone, a palette that alternates light and dark section by section without turning into noise, and a product catalogue with size tabs and price tables that had to look designed rather than tabulated.",
-			"Working without a framework changes what you spend your time on. There is no component to reach for, so consistency has to come from the stylesheet and from discipline, and every page is written out. In exchange, nothing sits between the visitor and the page.",
-			"No AI was involved at any point. The client did not want it, which is their call to make, and it was theirs to make.",
+			"I designed the layout and wrote every page by hand, including the English versions of the front page and the visits page. The brand guide came from the studio, and the copy and photos came from the client.",
+			"The interesting part was adapting a guide made for print to a screen. The diagonal edges had to hold at any width, the display typeface had to stay readable on a phone, and the product catalogue needed a design of its own for its size tabs and price tables.",
+			"Without a framework there are no components to reuse and every page is written out, so keeping them consistent came down to the stylesheet and some discipline.",
+			"The client didn't want AI on the project, so I didn't use any.",
 		],
 		roleOwned: [
 			"Full web design from the supplied brand guide",
@@ -716,12 +715,12 @@ const EN_COPY: CopyBySlug = {
 			"Client (copy, photography, press links)",
 		],
 		resultLead:
-			"A brand guide drawn for print became a working bilingual site, with nothing to install, nothing to compile and nothing to go out of date.",
+			"The print brand guide became a working site in two languages.",
 		resultBody: [
-			"The venture behind it never found its funding, and the company and its domain are both gone now. That was never something a website could decide. What the site itself did was outlive all of it: with no framework and no build, the whole thing still opens and works today exactly as it did in production, straight from a local folder.",
+			"The venture never found its funding, and the company and its domain are both gone now. As the site is only static files, it still opens from a local folder exactly as it did in production.",
 		],
 		outroLead:
-			"Convinced? Send me a message about your project, constraints included. The awkward ones are usually the interesting part.",
+			"Constraints like these don't bother me, and I take on small sites as a freelancer too.",
 		shotCaptions: ["the section system", "the product catalogue"],
 		shotAlts: [
 			"Two sections of the cominauv home page meeting on a diagonal cut, dark above and light below, with the product range and its photography underneath.",
@@ -736,20 +735,20 @@ const EN_COPY: CopyBySlug = {
 const FR_COPY: CopyBySlug = {
 	guidance: {
 		tagline:
-			"Demandez à Claude quel espacement utiliser, puis reposez la question dans une nouvelle session : vous obtenez un autre chiffre, et aucune source. GUIdance donne à Claude les règles de design et d'accessibilité publiées que je cherchais sans cesse, et l'oblige à les citer.",
+			"Un plugin open source qui donne à Claude des règles de design et d'accessibilité publiées, avec leurs sources.",
 		stinger:
-			"Testé sur 12 projets où des problèmes connus ont été placés exprès : seul, Claude en trouve et corrige 69 à 87%, avec GUIdance 97 à 100%. Même modèle, mêmes fichiers, mêmes outils.",
+			"Sur 12 projets de test où des problèmes connus ont été placés exprès, Claude en trouve et corrige 69 à 87% seul, et 97 à 100% avec GUIdance, avec le même modèle, les mêmes fichiers et les mêmes outils.",
 		buildLead:
-			"Du Markdown pur, sans script ni serveur. Claude lit les règles, votre thème et votre CSS global avant de toucher à quoi que ce soit, puis travaille à partir d'eux.",
+			"C'est du Markdown, sans script ni serveur. Claude lit les règles, le thème du projet et son CSS global avant de modifier quoi que ce soit.",
 		goal: [
-			"Combien d'espace entre deux sections ? Quel arrondi pour les coins ? Du 14px, est-ce suffisant pour du texte courant ? Ce gris passe-t-il le contraste sur ce bleu ? Les réponses existent, dispersées entre WCAG, Apple, Material 3, Baymard, GOV.UK et des années de recherche en ergonomie. Posez pourtant la question à un agent IA et vous obtenez un chiffre plausible, qui change d'une exécution à l'autre, sans source.",
-			"GUIdance rassemble ces règles au même endroit, classées selon la solidité des preuves : WCAG 2.2 d'abord, puis Apple, Material 3, Baymard, GOV.UK et les grandes études, puis Nielsen Norman Group et les sources plus modestes. Quand les sources se contredisent, il tranche. Chaque règle dit quand il est acceptable de l'enfreindre, et tout ce qui n'a pas de source est présenté comme un jugement.",
-			"Il ne décide pas de vos goûts. Ce n'est pas un kit UI : ni composants, ni templates, ni couleurs à lui. Vous choisissez la densité, les arrondis et la couleur de marque, il écrit les tokens correspondants dans votre stack (du CSS pur et Tailwind à MUI, shadcn/ui, SwiftUI et Jetpack Compose) et veille à ce que Claude s'y tienne. Vos choix, y compris les règles que vous décidez d'enfreindre, sont enregistrés et respectés par la suite.",
+			"Je cherchais toujours les mêmes choses en travaillant sur des interfaces, comme l'espace à laisser entre deux sections ou le contraste d'un gris sur un bleu. Les réponses sont publiées, mais elles sont dispersées entre WCAG, Apple, Material 3, Baymard, GOV.UK et des années de recherche en ergonomie. Quand je demandais à Claude, j'obtenais un chiffre plausible qui changeait d'une session à l'autre, sans source.",
+			"GUIdance rassemble ces règles au même endroit, classées selon la solidité des preuves. WCAG 2.2, la norme d'accessibilité du web, vient en premier, puis Apple, Material 3, Baymard, GOV.UK et les grandes études, puis Nielsen Norman Group et les sources plus modestes. Quand les sources se contredisent il tranche, chaque règle dit quand on peut l'enfreindre, et ce qui n'a pas de source est présenté comme un jugement.",
+			"Ce n'est pas un kit UI, il n'y a donc ni composants, ni templates, ni couleurs dedans. La densité, les arrondis et la couleur de marque se choisissent pour chaque projet, et GUIdance écrit les design tokens correspondants pour la stack utilisée, du CSS pur et Tailwind à SwiftUI et Jetpack Compose. Ces choix sont enregistrés et respectés par la suite, y compris les règles qu'un projet décide d'enfreindre.",
 		],
 		role: [
-			"Je l'ai conçu et construit seul : le périmètre, le jeu de règles sur 16 thèmes, la pondération des sources et l'arbitrage des désaccords, les commandes et ce que chacune a le droit de modifier, et le moment où il doit s'arrêter pour demander plutôt que deviner.",
-			"L'essentiel du travail a été de tester. J'ai monté un banc d'essai de petits projets en HTML, Next.js, MUI, shadcn/ui, Vue et Expo, chacun avec des problèmes placés exprès et un corrigé, puis noté plus de 200 exécutions. Chaque raté a donné lieu à une correction et à une nouvelle exécution.",
-			"Le benchmark est public, limites comprises : trois exécutions de chaque côté, le score le plus bas et le plus haut, les problèmes qu'il manque encore, et le coût, de 2 à 17 fois plus de tokens par tâche. Il est sous licence MIT, s'installe en une ligne dans Claude Code et fonctionne dans les applications Claude, bureau et web.",
+			"Je l'ai conçu et construit seul, du périmètre et des règles sur 16 thèmes à la pondération des sources et à ce que chaque commande a le droit de modifier. J'ai aussi dû décider quand il doit s'arrêter et poser une question au lieu de deviner.",
+			"L'essentiel du travail a été de tester. J'ai fait de petits projets en HTML, Next.js, MUI, shadcn/ui, Vue et Expo, j'y ai placé des problèmes avec un corrigé, puis j'ai noté plus de 200 exécutions. À chaque oubli, j'ai corrigé et relancé le test.",
+			"Le benchmark est public, y compris ce qui est moins flatteur, comme les problèmes qu'il rate encore et un coût de 2 à 17 fois plus de tokens par tâche. Il couvre trois exécutions par côté, avec les scores les plus bas et les plus hauts. Le plugin est sous licence MIT, s'installe en une ligne dans Claude Code et fonctionne aussi dans les applications Claude de bureau et web.",
 		],
 		roleOwned: [
 			"Concept et périmètre",
@@ -763,15 +762,15 @@ const FR_COPY: CopyBySlug = {
 		],
 		roleTeam: ["Claude Code"],
 		resultLead:
-			"Des règles d'interface qu'un agent cite au lieu de deviner : la même question obtient la même réponse, avec sa source, à chaque fois.",
+			"La même question de design obtient maintenant la même réponse, avec sa source.",
 		resultBody: [
-			"Construit et publié en moins de deux semaines, aujourd'hui en version 1.15. Le gain principal n'est pas un savoir nouveau, c'est la constance. Sans GUIdance, les résultats de Claude dépendent des fichiers qu'il ouvre par hasard : la même revue de landing page a obtenu 19,5 ou 54 sur 55 selon qu'il avait lu ou non la feuille de style. GUIdance lit toujours d'abord le thème et le CSS global, et chaque problème signalé vient avec sa règle et sa source.",
-			"Il complète d'autres outils plutôt que de les remplacer : Impeccable pour le goût visuel, axe ou Lighthouse pour les vérifications automatiques en CI, GUIdance pour que ce que Claude construit reste cohérent et accessible.",
+			"Je l'ai construit et publié en moins de deux semaines, et il en est à la version 1.15. Le gain principal est la constance, parce que sans lui les résultats de Claude dépendent des fichiers qu'il ouvre par hasard. La même revue de landing page a obtenu 19,5 ou 54 sur 55 selon qu'il avait lu ou non la feuille de style, donc GUIdance lit toujours d'abord le thème et le CSS global.",
+			"Il s'utilise à côté d'autres outils plutôt qu'à leur place, comme Impeccable pour le goût visuel, et axe ou Lighthouse pour les vérifications automatiques en CI.",
 		],
 		outroLead:
-			"Envie d'un second regard sur votre interface ? Écrivez-moi, surtout si elle doit être vérifiée à l'aune de règles contrôlables.",
+			"Construire et évaluer des interfaces fait aussi partie de mon travail en freelance.",
 		outroPartner:
-			"Ou essayez GUIdance sur votre propre projet, il est gratuit et open source :",
+			"GUIdance est gratuit et open source :",
 		heroAlt:
 			"Le logo de GUIdance, un carré entre crochets, avec la phrase Design rules with sources, for Claude, et ses sources : WCAG 2.2, Material 3, Apple, Baymard, GOV.UK et NN/g.",
 		shotCaptions: [],
@@ -782,21 +781,21 @@ const FR_COPY: CopyBySlug = {
 	},
 	portkeep: {
 		tagline:
-			"Tous les serveurs de dev de votre machine dans une seule liste, lancés et arrêtés en un clic, par vous ou par l'agent IA avec lequel vous travaillez.",
+			"Une application de bureau qui met tous les serveurs de dev d'une machine dans une seule liste, où un développeur ou un agent IA peut les lancer et les arrêter.",
 		stinger:
 			"Seul, un agent lance un serveur, attend, puis relit le log pour savoir s'il est prêt. Avec PortKeep, il demande une fois et reçoit une ligne par service quand tous sont prêts.",
 		buildLead:
-			"Un cœur en Rust dans une fenêtre native. Sur un Mac Apple silicon, 6 Mo à télécharger et 13 Mo une fois installé, parce qu'il utilise le moteur web du système au lieu d'embarquer le sien. Vos services tiennent dans un simple fichier TOML, modifiable dans l'application ou à la main.",
+			"Le cœur est écrit en Rust et tourne dans une fenêtre native. L'application utilise le moteur web du système au lieu d'embarquer le sien, ce qui la garde à 6 Mo à télécharger et 13 Mo une fois installée sur un Mac Apple silicon. Les services sont dans un simple fichier TOML, modifiable dans l'application ou à la main.",
 		goal: [
-			"Un projet web, c'est souvent une base de données dans Docker, une API et un frontend, chacun dans son onglet de terminal. Avec quelques projets ouverts, je fouillais dans dix onglets pour savoir ce qui tournait, ce qui avait échoué et quel programme occupait le port.",
-			"Les agents IA compliquent encore les choses. Eux aussi lancent des serveurs, dans des terminaux que vous ne voyez pas, puis passent du temps et des tokens à relire des logs pour savoir si quelque chose tourne.",
-			"PortKeep est une seule liste pour les deux. Vous voyez ce que votre agent a lancé, et il voit ce que vous avez lancé. Démarrez un projet et ses services se lancent dans l'ordre : l'API attend la base de données, le frontend attend l'API. Si l'un échoue, l'erreur s'affiche juste sous son nom. Fixez une limite de mémoire, et les serveurs utilisés le moins récemment sont arrêtés pour ne pas la dépasser.",
+			"Un projet web, c'est souvent une base de données dans Docker, une API et un frontend, chacun dans son onglet de terminal. Avec quelques projets ouverts, je parcourais dix onglets pour savoir ce qui tournait, ce qui avait échoué et quel programme occupait le port.",
+			"Les agents IA ont aggravé les choses, car ils lancent aussi des serveurs, dans des terminaux que je ne vois pas.",
+			"Avec PortKeep, l'agent et moi utilisons la même liste : je vois ce que l'agent a lancé et il voit ce que j'ai lancé. Les services d'un projet démarrent dans l'ordre, l'API attend la base de données et le frontend attend l'API, et si l'un échoue l'erreur s'affiche juste sous son nom. Quand une limite de mémoire est fixée, les serveurs utilisés le moins récemment sont arrêtés pour ne pas la dépasser.",
 		],
 		role: [
-			"Celui-ci, je l'ai dirigé plutôt qu'écrit : Claude Code a écrit le Rust et l'interface. Ce que PortKeep fait, ce qu'il refuse de faire et ce à quoi il ressemble, c'étaient mes décisions.",
-			"Les plus strictes concernent l'agent. Il dispose de cinq outils : status, start, stop, restart et logs. Ils n'atteignent que les services que vous avez listés, aucun n'exécute d'autre commande, et vous pouvez leur cacher un service. Les réponses sont en texte brut et courtes, parce qu'un agent paie chaque ligne qu'il lit.",
-			"La fenêtre a demandé une trentaine de maquettes. Dans les premières versions, les groupes étaient séparés de la liste, et je voulais une seule liste où les serveurs d'un même projet restent ensemble. La maquette retenue place cette liste à gauche, ce que vous y ouvrez à droite, et les réglages se modifient sur place, en thème sombre ou clair.",
-			"Puis est venu ce qui fait d'un outil un produit : des mises à jour depuis l'application, dont la signature est vérifiée avant l'installation, des versions macOS, Windows et Linux construites à partir d'un seul tag, et un site où la fenêtre en haut de page est la vraie interface, sur deux projets inventés. Pas de compte, pas de statistiques, pas de rapports de plantage.",
+			"J'ai dirigé ce projet et Claude Code l'a écrit, le Rust comme l'interface. J'ai décidé de ce que PortKeep fait, de ce qu'il refuse de faire et de son apparence.",
+			"J'ai été le plus strict sur ce que l'agent peut faire. Il dispose de cinq outils (status, start, stop, restart et logs) qui n'atteignent que les services listés et ne peuvent exécuter aucune autre commande, et un service peut lui être caché. Les réponses sont courtes et en texte brut, car un agent paie chaque ligne qu'il lit.",
+			"La fenêtre a demandé une trentaine de maquettes. Dans les premières, les groupes étaient séparés de la liste, et je voulais une seule liste où les serveurs d'un projet restent ensemble. J'ai fini par garder cette liste à gauche, ce qu'on y ouvre à droite, et des réglages qui se modifient sur place, en thème sombre et clair.",
+			"Ensuite est venu tout ce qui entoure l'application. Les mises à jour se font sans en sortir, avec une signature vérifiée avant l'installation, et un seul tag produit les versions macOS, Windows et Linux. La fenêtre en haut du site de PortKeep est la vraie interface, qui tourne sur deux projets inventés. Il n'y a ni compte, ni statistiques, ni rapports de plantage.",
 		],
 		roleOwned: [
 			"Concept, périmètre et priorités",
@@ -810,15 +809,15 @@ const FR_COPY: CopyBySlug = {
 		],
 		roleTeam: ["Claude Code (cœur Rust, interface et site web)"],
 		resultLead:
-			"Une seule liste qui dit ce qui tourne et ce qui a échoué, pour le développeur comme pour l'agent qui travaille à ses côtés.",
+			"Les serveurs de dev sont maintenant au même endroit, y compris ceux que l'agent lance.",
 		resultBody: [
-			"La version 0.1.0 a été taguée moins de cinq jours après le premier commit, avec plus de 200 tests automatisés. Sur mon Mac, l'application occupe environ 100 Mo de mémoire, fenêtre comprise, mesurés après 16 heures avec six services, sans compter ce que ces services utilisent.",
-			"Le projet est jeune, et il le dit. Il est testé sur macOS ; les versions Windows et Linux sont nouvelles et pas encore testées, et sous Windows la limite de mémoire ne compte pas encore les processus simples. Le README liste les manques connus, pour que vous n'ayez pas à les découvrir vous-même.",
+			"La version 0.1.0 a été taguée moins de cinq jours après le premier commit, avec plus de 200 tests automatisés. Sur mon Mac, l'application occupe environ 100 Mo de mémoire avec sa fenêtre, mesurés après 16 heures avec six services et sans compter ce que ces services utilisent.",
+			"Le projet est encore jeune. Il est testé sur macOS, mais les versions Windows et Linux sont nouvelles et pas encore testées, et sous Windows la limite de mémoire ne compte pas encore les processus simples. Les manques connus sont listés dans le README.",
 		],
 		outroLead:
-			"Un outil manque à votre équipe depuis longtemps ? Écrivez-moi, et nous définirons la plus petite version qui vaille la peine d'être construite.",
+			"Je construis aussi des outils internes pour des entreprises, en freelance.",
 		outroPartner:
-			"Ou essayez PortKeep sur vos propres projets, il est gratuit et open source :",
+			"PortKeep est gratuit et open source :",
 		heroAlt:
 			"La fenêtre de PortKeep : les serveurs de dev groupés par projet à gauche, les réglages et le log en direct du serveur sélectionné à droite.",
 		shotCaptions: ["la recherche de projets", "sous la limite de mémoire"],
@@ -828,24 +827,24 @@ const FR_COPY: CopyBySlug = {
 		],
 		metaTitle: "PortKeep",
 		metaDescription:
-			"Une application de bureau gratuite et open source en Rust qui lance, arrête et surveille vos serveurs de dev locaux, et laisse un agent IA faire de même via cinq outils MCP.",
+			"Une application de bureau gratuite et open source en Rust qui lance, arrête et surveille les serveurs de dev locaux, et laisse un agent IA faire de même via cinq outils MCP.",
 	},
 	"hikari-atlas": {
 		tagline:
-			"Un atlas du Japon dessiné uniquement avec de la lumière, où chaque image vient de vraies données scientifiques.",
+			"Un atlas du Japon dessiné uniquement avec de la lumière, à partir de vraies données scientifiques.",
 		stinger:
-			"Dix sujets, du mont Fuji au pays de nuit, chacun dans sa propre couleur de lumière. Chaque chapitre anime ses données en direct, explique comment il a été dessiné, et se termine par des fonds d'écran gratuits.",
+			"Dix chapitres, du mont Fuji au pays de nuit, avec 45 fonds d'écran gratuits.",
 		goal: [
-			"Sur un écran OLED, un pixel noir n'est pas sombre, il est éteint. Hikari Atlas part de cette idée : le Japon dessiné uniquement avec de la lumière, où tout ce qui n'est pas de la donnée reste éteint. Je voulais prendre le pays où j'ai vécu huit ans et voir tout ce qu'on pouvait en raconter avec de vraies données seules, un sujet à la fois, chacun dans sa propre couleur.",
-			"Le Japon s'y prête particulièrement bien. Il tremble, entre en éruption, déborde et fleurit selon un calendrier, et ses agences publient tout. Chaque chapitre en montre une autre facette : les séismes tracent les frontières des plaques sans une seule ligne de côte, les rivières dessinent les îles d'elles-mêmes, les fronts des cerisiers et des érables les traversent au fil des saisons, et les chemins de fer et les lumières de la nuit montrent où vivent les gens.",
-			"L'autre objectif était celui de The Obsidian Table, poussé plus loin : voir jusqu'où je pouvais aller en dirigeant un agent IA sur quelque chose que je n'aurais pas pu construire seul, dans des domaines que je ne connaissais pas. Sismologie, hydrologie, simulation de tsunami et phénologie n'étaient pas sur mon CV, et je voulais comprendre comment chaque image était faite, pas seulement la posséder.",
+			"Sur un écran OLED, un pixel noir est éteint. Hikari Atlas dessine le Japon uniquement avec de la lumière et laisse éteint tout ce qui n'est pas de la donnée. J'y ai vécu huit ans, et je voulais voir ce qu'on pouvait raconter du pays uniquement avec de vraies données.",
+			"Le Japon s'y prête bien, avec ses séismes, ses éruptions, ses crues et ses cerisiers en fleurs, et des agences qui publient les données sur tout cela. Les séismes finissent par tracer les frontières des plaques sans qu'aucune côte soit dessinée, les rivières dessinent les îles, et les chemins de fer et les lumières de la nuit montrent où vivent les gens.",
+			"Je voulais aussi voir jusqu'où je pouvais aller en dirigeant un agent IA sur quelque chose que je n'aurais pas pu construire seul. Je n'avais aucune formation en sismologie, en hydrologie ou en simulation de tsunami, et je voulais comprendre comment chaque image était faite.",
 		],
 		role: [
-			"Celui-ci, je l'ai dirigé plutôt qu'écrit. Claude Code a écrit l'essentiel du code, le site Vue comme le pipeline Python derrière les images. Ce que le projet devait être, à quoi il devait ressembler et si chaque image disait vrai, c'étaient mes décisions.",
-			"Le concept, le périmètre et la direction artistique : dix chapitres, un sujet chacun, chacun avec sa propre couleur de lumière, et une page d'accueil construite comme un tableau des départs de gare, où chaque ligne reconstruit les mêmes 36 000 points de lumière en la scène de son chapitre. Choisir quels jeux de données méritaient un chapitre, et lesquels non, a été l'essentiel du travail éditorial.",
-			"Le reste, c'était vérifier. Chaque chiffre du site est calculé à partir des données, et un nombre qui ne sort pas d'un jeu de données ne va pas sur la page. Les erreurs qui valaient la peine d'être attrapées étaient les discrètes : le Fuji en 3D a été 3,2 fois trop pentu pendant un moment, et avait l'air parfaitement correct. Les approximations restent, mais elles sont annoncées, comme la source simplifiée du tsunami de 2011 ou la profondeur doublée des plaques en 3D.",
-			"Tout le site existe en anglais et en japonais, une langue à la fois. Les animations se mettent en pause hors écran, respectent la réduction des animations et basculent sur des images fixes sans WebGL, et chaque fond d'écran existe en version bureau (3840×2160) et téléphone (1290×2796).",
-			"Il tourne sur le même serveur que ce portfolio et The Obsidian Table : un build statique servi par nginx dans Docker, derrière le Traefik déjà en place, sans base de données ni secrets. J'ai aussi fixé les licences : non commerciale pour le code, CC BY-NC pour les images, et chaque fournisseur de données crédité selon ses propres conditions.",
+			"Claude Code a écrit l'essentiel du code, pour le site Vue comme pour le pipeline Python derrière les images, et je l'ai dirigé. Le périmètre et l'apparence du site étaient mes décisions, et j'ai vérifié que chaque image était fidèle à ses données.",
+			"J'ai fixé le périmètre et la direction artistique, avec dix chapitres qui ont chacun un sujet et une couleur de lumière. La page d'accueil est un tableau des départs de gare où chaque ligne transforme les mêmes 36 000 points de lumière en la scène de son chapitre. L'essentiel du travail éditorial a été de choisir quels jeux de données méritaient un chapitre et lesquels non.",
+			"Chaque chiffre du site est calculé à partir des données. Les erreurs à surveiller étaient celles qui semblaient correctes, comme le Fuji en 3D, qui a été 3,2 fois trop pentu pendant un moment. Il reste quelques approximations et le site le dit, par exemple la source simplifiée du tsunami de 2011 ou la profondeur doublée des plaques en 3D.",
+			"Tout le site est en anglais et en japonais. Les animations se mettent en pause hors écran, respectent le réglage de réduction des animations et basculent sur des images fixes sans WebGL, et chaque fond d'écran existe en version bureau (3840×2160) et téléphone (1290×2796).",
+			"Il tourne en build statique sur le même serveur que ce portfolio, sans base de données. Le code est sous licence non commerciale, les images sous CC BY-NC, et chaque fournisseur de données est crédité selon ses propres conditions.",
 		],
 		roleOwned: [
 			"Concept, périmètre et les dix chapitres",
@@ -861,12 +860,13 @@ const FR_COPY: CopyBySlug = {
 			"Claude Code (site Vue et pipeline de rendu Python)",
 		],
 		resultLead:
-			"Le Japon dessiné en dix chapitres de lumière, en ligne sur hikari-atlas.com, avec 45 fonds d'écran que tout le monde peut télécharger gratuitement.",
+			"Les dix chapitres sont en ligne sur hikari-atlas.com.",
 		resultBody: [
-			"Du mont Fuji au Japon de nuit, chaque chapitre a son animation en direct, sa galerie et une section qui explique comment il a été fait et à partir de quelles sources. Quatre-vingt-dix fichiers PNG, bureau et téléphone, chaque pixel non éclairé exactement #000000. Il montre aussi comment je travaille avec l'IA : l'agent écrit le code vite, et le plus difficile, savoir si le résultat est juste, reste mon travail.",
+			"Chaque chapitre a une animation en direct, une galerie et une section qui explique comment il a été fait et à partir de quelles sources. Les fonds d'écran font quatre-vingt-dix fichiers PNG, où chaque pixel non éclairé est exactement #000000.",
+			"Il montre aussi comment je travaille avec l'IA : l'agent écrit le code vite et je vérifie que le résultat est juste, ce qui est le plus difficile.",
 		],
 		outroLead:
-			"Ça vous parle ? Écrivez-moi au sujet de votre projet, surtout s'il part de données que personne n'a encore rendues lisibles.",
+			"En freelance, je suis aussi disponible pour des projets qui partent de données brutes.",
 		shotCaptions: [
 			"le chapitre séismes, en direct",
 			"un fond d'écran et ses téléchargements",
@@ -882,25 +882,24 @@ const FR_COPY: CopyBySlug = {
 	},
 	"the-obsidian-table": {
 		tagline:
-			"Un site de critiques de restaurants que j'ai conçu, construit et que j'écris encore, et la raison pour laquelle j'ai mon propre serveur.",
+			"Mon site de critiques de restaurants. Je l'ai conçu, construit, et j'écris toujours les critiques.",
 		stinger:
-			"Ça a commencé comme une blague entre amis. Ça a fini en machine depuis laquelle ce portfolio est servi.",
+			"Chaque restaurant reçoit quatre notes distinctes, pour la qualité, l'ambiance, le prix et le service.",
 		goal: [
-			"Mes amis me trouvaient difficile. Ce sur quoi je suis difficile, c'est que l'ensemble soit juste : de bons produits, bien cuisinés, avec ou sans étoile à la porte. Au fil des années, la blague est devenue un vrai système de notation, puis il a fallu un endroit où le mettre.",
-			"Il y avait deux choses que je voulais travailler dessus. Vue d'abord : je fais du React et du Next.js, je n'avais jamais rien mis en production en Vue, et lire sur un framework n'a rien à voir avec vivre deux mois avec ses partis pris. Ensuite, construire aux côtés d'un agent IA. Toutes les équipes se demandent en ce moment jusqu'où on peut lui faire confiance, et je voulais un vrai projet pour m'en faire une idée, pas une démo.",
-			"Et il fallait que ce soit réellement en ligne, donc un serveur. C'est la partie qui a eu la plus longue traîne.",
+			"Mes amis me trouvaient difficile en matière de restaurants. Au fil des années la blague est devenue un système de notation, et j'ai fait un site pour le publier. J'ai aussi profité du projet pour apprendre Vue et essayer de construire avec un agent IA.",
+			"Je travaille avec React et Next.js et je n'avais jamais rien mis en production en Vue. Vivre deux mois avec ses partis pris sur un vrai projet m'a appris des choses que je n'aurais pas apprises en lisant la documentation.",
+			"Pour l'agent IA, toutes les équipes se demandent jusqu'où on peut lui faire confiance, et je voulais me faire ma propre opinion en l'utilisant sur un vrai projet.",
 		],
 		role: [
-			"Tout ici est une décision que j'ai prise, y compris celles qui portent sur ce que je n'ai pas écrit moi-même.",
-			"Le design est de moi, et environ soixante-dix pour cent du front-end aussi, écrits à la main en Vue et TypeScript. La réflexion produit également : quatre notes distinctes plutôt qu'une seule, parce qu'un chiffre unique ne décrit jamais correctement un repas, et une critique découpée selon les mêmes quatre axes pour qu'une note basse dise toujours d'où elle vient.",
-			"Le schéma de base de données et l'API, je les ai construits en dirigeant Claude Code, volontairement. L'intéressant n'était pas la génération, c'était tout ce qui vient après : lire du code qu'on n'a pas écrit mais qu'on assume, décider où il a tort, et rester responsable de quelque chose qui doit continuer à tourner. C'est une compétence différente de celle d'écrire soi-même, et c'est celle qui vaut le coup aujourd'hui.",
-			"C'est la mise en ligne qui m'a poussé à louer un serveur, et j'ai monté la machine à partir de rien : Linux, dépendances, comptes utilisateurs, accès SSH, récupération et installation du dépôt, puis le domaine et le DNS via Cloudflare, et Docker derrière Traefik avec certificats automatiques. Cette machine sert aussi ce portfolio.",
-			"Côté administration, c'est une connexion avec un second facteur TOTP et une limitation de débit sur les deux étapes, et les photos sont redimensionnées dans le navigateur avant même d'être envoyées.",
+			"J'ai conçu le site et écrit à la main environ 70% du frontend, en Vue et TypeScript. J'ai construit la base de données et l'API en dirigeant Claude Code, et j'ai monté le serveur sur lequel il tourne.",
+			"J'ai choisi quatre notes plutôt qu'une seule parce qu'un chiffre unique ne décrit jamais correctement un repas. La critique est découpée de la même façon, donc on voit toujours d'où vient une note basse.",
+			"J'ai utilisé un agent IA pour le backend volontairement. Générer le code n'était que le début, parce qu'il a ensuite fallu lire du code que je n'avais pas écrit, décider où il était faux, et rester responsable de quelque chose qui doit continuer à tourner.",
+			"J'ai loué un serveur pour mettre le site en ligne et je l'ai monté à partir de rien, avec Linux, les comptes utilisateurs, l'accès SSH, le domaine et le DNS via Cloudflare, et Docker derrière Traefik avec certificats automatiques. La connexion à l'administration a un second facteur et une limitation de débit sur les deux étapes, et les photos sont redimensionnées dans le navigateur avant d'être envoyées.",
 		],
 		roleOwned: [
 			"Concept produit et système de notation à quatre axes",
 			"Design visuel, de bout en bout",
-			"Front-end en Vue 3 et TypeScript (~70% écrit à la main)",
+			"Frontend en Vue 3 et TypeScript (~70% écrit à la main)",
 			"Base de données et API, en dirigeant Claude Code",
 			"Panneau d'administration : connexion, 2FA TOTP, rate limiting",
 			"Pipeline d'images, redimensionnées côté navigateur",
@@ -910,12 +909,12 @@ const FR_COPY: CopyBySlug = {
 		],
 		roleTeam: ["Claude Code (base de données et API)"],
 		resultLead:
-			"Une blague entre amis est devenue un produit en ligne, sur un serveur que j'ai monté moi-même et depuis lequel tourne ce portfolio.",
+			"Le site est en ligne, et son serveur fait maintenant tourner ce portfolio aussi.",
 		resultBody: [
-			"Il est en ligne depuis juillet 2026 : un front-end Vue que j'ai conçu et écrit en grande partie, une API et une base de données construites en dirigeant un agent IA, et une infrastructure montée depuis une machine Linux vide jusqu'aux certificats TLS. Deux choses que je n'avais jamais faites, un framework et une manière de travailler, apprises sur quelque chose d'assez réel pour devoir rester en ligne. Les critiques, elles, restent à écrire de ma main.",
+			"Il est en ligne depuis juillet 2026. J'en suis sorti avec un second framework frontend, et avec l'opinion que le vrai travail avec un agent IA consiste à relire son code et à en rester responsable.",
 		],
 		outroLead:
-			"Ça vous parle ? Écrivez-moi au sujet de votre projet. J'ai un faible pour ceux qui démarrent comme une idée que personne n'a encore cadrée.",
+			"Je travaille aussi sur les idées des autres, en freelance, même quand rien n'est encore cadré.",
 		shotCaptions: ["une critique", "le détail de la g-scale"],
 		shotAlts: [
 			"Une critique de restaurant sur The Obsidian Table : le nom en japonais, une note sur dix, un carrousel de photos et l'impression écrite.",
@@ -927,29 +926,29 @@ const FR_COPY: CopyBySlug = {
 	},
 	ax3: {
 		tagline:
-			"Une plateforme SaaS qui transforme la recherche en neurosciences en décisions marketing.",
+			"La plateforme SaaS de Manzanita, qui transforme la recherche en neurosciences en décisions marketing.",
 		stinger:
-			"Aujourd'hui exploitée sous licence par un grand cabinet de conseil international, qui en livre les résultats à ses propres clients.",
+			"Elle est exploitée sous licence par un grand cabinet de conseil international, et n'a connu qu'une seule panne en cinq ans de production.",
 		goal: [
-			"La science qui explique pourquoi les gens achètent réellement est enfouie dans une littérature académique à laquelle presque personne n'a accès en dehors d'une équipe de recherche, et encore moins les moyens de l'exploiter. Le premier défi n'avait rien à voir avec le logiciel : l'équipe a dépouillé des centaines d'articles de recherche pour en extraire les calculs qui transforment une série de réponses en un profil de personnalité fiable.",
-			"À partir de ces profils, ax3 regroupe une audience en clusters selon la personnalité, met en évidence les traits psychologiques propres à chaque groupe, et montre à la marque lesquels de ces traits peuvent déclencher l'action. C'est là le produit : pas un outil de sondage, mais un moyen de comprendre à qui l'on s'adresse et ce qui le fait réellement bouger.",
-			"Le second défi était de rendre tout cela lisible. Un résultat psychométrique est dense et facile à mal interpréter, et une équipe marketing qui agit sur un cluster mal compris fait de vrais dégâts. Des années d'itérations y sont passées, et pas seulement sur l'interface : le plus dur a été de trouver comment présenter la donnée psychométrique pour que les clients lisent correctement leurs clusters et s'en servent avec confiance.",
-			"Mon objectif était de tout comprendre suffisamment bien pour construire la plateforme autour, et de faire le pont entre trois équipes qui ne parlaient pas naturellement la même langue : data science, psycom (psychologie et communication) et marketing. Le tout en traitant des données personnelles sensibles de manière responsable.",
+			"Il existe beaucoup de recherche sur les raisons pour lesquelles les gens achètent, mais elle se trouve dans des articles académiques auxquels peu de monde a accès en dehors d'une équipe de recherche. L'équipe de Manzanita en a dépouillé des centaines pour en extraire les calculs qui transforment une série de réponses en un profil de personnalité fiable. Mon objectif était de comprendre tout cela assez bien pour construire une plateforme autour.",
+			"À partir de ces profils, ax3 regroupe une audience en clusters selon la personnalité. Il montre à une marque les traits psychologiques propres à chaque cluster, et lesquels peuvent servir à déclencher l'action.",
+			"Le plus dur a été de présenter les résultats. La donnée psychométrique est dense et facile à mal interpréter, et une équipe marketing qui agit sur un cluster mal compris peut faire de vrais dégâts. Il a fallu des années d'itérations pour trouver comment la montrer, afin que les clients lisent correctement leurs clusters et s'en servent avec confiance.",
+			"J'ai aussi travaillé entre trois équipes (data science, psychologie/communication et marketing) qui ne parlaient pas naturellement la même langue. Et comme la plateforme contient des données personnelles sensibles, il fallait les traiter de manière responsable.",
 		],
 		role: [
-			"J'ai mené ax3 du premier prototype à la production et j'en ai été le seul moteur pendant huit ans : six ans en solo, puis deux ans avec un développeur junior que j'ai encadré. La recherche en neurosciences et en psychométrie venait de l'équipe scientifique de Manzanita. Tout ce qui l'a transformée en produit était de mon ressort.",
-			"L'essentiel de mes journées se passait à coder, mais ce qui rendait le produit possible se jouait entre les équipes. Il me fallait comprendre assez de data science, de psycom et de marketing pour pouvoir challenger chacune, puis transformer le résultat en quelque chose qu'un logiciel puisse réellement faire. La justesse psychométrique n'était pas optionnelle : une belle interface posée sur un calcul faux est pire que pas de produit du tout.",
-			"Dans une équipe de cette taille, le design et l'ingénierie étaient un seul et même métier : le design system et le front-end qui l'implémentait ont donc été construits ensemble. J'ai conçu l'ensemble du produit sur Figma, des chartes graphiques et du système de composants jusqu'aux prototypes, et j'ai refondu de nombreuses fois la manière dont les résultats sont présentés, à mesure que nous découvrions où les clients se trompaient de lecture. J'ai travaillé directement avec l'équipe neurosciences pour comprendre ce que signifiait chaque métrique avant de décider comment l'afficher.",
-			"Côté ingénierie, j'ai porté l'architecture de bout en bout : le back-end Django et PostgreSQL, le modèle de données derrière les évaluations et les clusters, le front-end Next.js et TypeScript, et toutes les intégrations dont dépend la plateforme, dont Stripe pour les paiements, AWS S3 pour les données sensibles, et OpenAI et Imagen pour la génération de contenu.",
-			"J'ai géré l'infrastructure moi-même : un serveur Linux avec NGINX, les DNS et les certificats SSL de plusieurs domaines via Cloudflare, et S3 pour les données personnelles que la plateforme héberge. Ces données étant sensibles, la sécurité faisait partie du produit plutôt que d'une réflexion après coup : sécurité applicative, mais aussi la politique de sécurité de l'information et le plan de reprise d'activité de l'entreprise.",
-			"Le reste, c'était l'humain. J'ai porté la roadmap et le périmètre des versions dans Jira, encadré un développeur junior ainsi qu'une série de stagiaires design et développement, et je me suis assis moi-même en face des clients pour leur expliquer le fonctionnement de la plateforme et comprendre ce dont ils avaient réellement besoin.",
+			"J'ai mené ax3 du premier prototype à la production et je l'ai piloté pendant huit ans, dont six en solo et les deux derniers avec un développeur junior que j'ai encadré. La recherche en neurosciences et en psychométrie venait de l'équipe scientifique de Manzanita, et j'étais chargé d'en faire un produit.",
+			"Je passais l'essentiel de mes journées à coder, mais j'ai aussi dû apprendre assez de data science, de psychologie et de marketing pour pouvoir challenger chaque équipe, et pour transformer ce qu'elles me donnaient en quelque chose qu'un logiciel puisse faire. Les calculs devaient d'abord être justes, car tout ce que les clients voyaient en dépendait.",
+			"J'ai conçu tout le produit sur Figma, avec la charte graphique, le système de composants et les prototypes. J'ai travaillé avec l'équipe neurosciences pour comprendre ce que signifiait chaque métrique avant de décider comment l'afficher, et j'ai repris de nombreuses fois la présentation des résultats.",
+			"Côté ingénierie, j'étais responsable de toute l'architecture, avec un backend Django et PostgreSQL, un frontend Next.js et TypeScript, et le modèle de données derrière les évaluations et les clusters. Je me suis aussi occupé des intégrations, dont Stripe pour les paiements, AWS S3 pour les données sensibles, et OpenAI et Imagen pour la génération de contenu.",
+			"J'ai aussi géré l'infrastructure, un serveur Linux avec NGINX, et Cloudflare pour les DNS et les certificats SSL de plusieurs domaines. À cause des données sensibles, j'étais également responsable de la sécurité applicative, de la politique de sécurité de l'information et du plan de reprise d'activité de l'entreprise.",
+			"Il y avait aussi toute la partie humaine. J'ai géré la roadmap et le périmètre des versions, encadré un développeur junior et plusieurs stagiaires en design et en développement, et rencontré moi-même les clients pour leur expliquer la plateforme et comprendre ce dont ils avaient besoin.",
 		],
 		roleOwned: [
 			"Roadmap produit et périmètre des versions (Jira)",
 			"Design UX/UI, design system, prototypage (Figma)",
 			"Traduction des résultats psychométriques en logique produit",
-			"Architecture front-end (Next.js, TypeScript)",
-			"Architecture back-end et base de données (Django, PostgreSQL)",
+			"Architecture frontend (Next.js, TypeScript)",
+			"Architecture backend et base de données (Django, PostgreSQL)",
 			"Modèle de données des évaluations et des clusters",
 			"Intégrations tierces (Stripe, AWS S3, OpenAI, Imagen)",
 			"Serveur Linux, NGINX, DNS et SSL",
@@ -966,14 +965,14 @@ const FR_COPY: CopyBySlug = {
 			"Direction de l'entreprise",
 		],
 		resultLead:
-			"Une recherche que seuls des spécialistes pouvaient lire est devenue un produit qu'un cabinet de conseil d'envergure internationale présente aujourd'hui à ses propres clients.",
+			"Un cabinet de conseil international l'utilise aujourd'hui avec ses propres clients.",
 		resultBody: [
-			"Huit ans, de nombreuses itérations de design, et une constante : rendre la donnée psychométrique lisible sans la trahir. Ce qui a commencé comme un prototype Django est devenu un SaaS en production sur sa propre infrastructure, utilisé pour des marques en anglais et en japonais : environ 200 000 profils utilisateurs traités sur plus de 95 traits psychologiques, 25 analyses clients, et une seule panne en cinq ans de production.",
+			"ax3 a commencé comme un prototype Django et est devenu un SaaS en production sur sa propre infrastructure, utilisé pour des marques en anglais et en japonais. Au total, environ 200 000 profils utilisateurs ont été traités sur plus de 95 traits psychologiques, et la plateforme a servi à 25 analyses clients.",
 		],
 		outroLead:
-			"Ça vous parle ? Écrivez-moi au sujet de votre projet et on verra ensemble comment je peux aider.",
+			"Je prends ce type de projet en freelance, du premier prototype à la plateforme en production.",
 		outroPartner:
-			"Des questions sur ax3 lui-même, ou un partenariat autour de la plateforme ? Écrivez-moi, ou allez directement à la source :",
+			"Pour des questions sur ax3 lui-même, ou un partenariat autour de la plateforme :",
 		shotCaptions: ["analyse d'un projet", "brief généré"],
 		shotAlts: [
 			"L'onglet analytique d'un projet ax3 : personnes et publications analysées, les termes sources qui ont suscité le plus d'engagement, la répartition de l'audience en quatre clusters et le sentiment par terme.",
@@ -981,24 +980,23 @@ const FR_COPY: CopyBySlug = {
 		],
 		metaTitle: "ax3",
 		metaDescription:
-			"Une plateforme SaaS entre neurosciences et marketing, menée du prototype à la production pendant huit ans.",
+			"La plateforme SaaS de Manzanita entre neurosciences et marketing, menée du premier prototype à la production et pilotée pendant huit ans.",
 	},
 	manzanita: {
 		tagline:
-			"Le site public de Manzanita, reconstruit en anglais et en japonais, et le premier projet que j'ai confié de bout en bout.",
+			"Le site public de Manzanita, l'entreprise de Tokyo derrière ax3, en anglais et en japonais. Il a été construit par un développeur junior que j'encadrais.",
 		stinger:
-			"Le développeur qui l'a construit est passé des fonctionnalités dans ax3 à un site entier mené de la première maquette à la mise en production.",
+			"Il est en ligne dans les deux langues depuis 2023, et génère les demandes pour lesquelles il a été construit.",
 		goal: [
-			"L'ancien site de Manzanita ne représentait plus l'entreprise. La refonte avait une mission : expliquer le marketing Gen3 à quelqu'un qui n'en a jamais entendu parler, assez clairement pour qu'il écrive à la fin. La compréhension d'abord, les demandes ensuite.",
-			"Elle avait un second objectif qui n'avait rien à voir avec le site. Jusque-là, le développeur junior de mon équipe n'avait construit que des fonctionnalités dans ax3, toujours à l'intérieur d'une architecture déjà décidée par quelqu'un d'autre. Il lui fallait un projet à mener de bout en bout, de la première maquette au service qui tourne sur le serveur. Un site vitrine avait la bonne taille pour ça : de vrais enjeux et une vraie échéance, mais un périmètre qu'il pouvait tenir en tête.",
-			"L'anglais et le japonais ont été la vraie difficulté. Le site est une longue page de copie marketing, et le japonais n'a ni la même longueur ni la même densité que l'anglais. Chaque section devait tenir dans les deux, le genre de contrainte qu'on n'apprend qu'en s'y heurtant.",
+			"L'ancien site de Manzanita ne représentait plus l'entreprise. Le nouveau devait expliquer le marketing Gen3 à quelqu'un qui n'en avait jamais entendu parler, assez clairement pour qu'il écrive à la fin.",
+			"C'était aussi une façon de former le développeur junior de mon équipe. Jusque-là, il n'avait construit que des fonctionnalités dans ax3, dans une architecture déjà décidée par quelqu'un d'autre, et il lui fallait un projet à mener de la première maquette au service en production. Un site vitrine avait la bonne taille pour ça, avec une vraie échéance mais un périmètre qu'il pouvait garder en tête.",
+			"La difficulté, c'était d'avoir deux langues. Le site est une longue page de texte marketing, et le japonais n'a ni la même longueur ni la même densité, donc chaque section devait tenir dans les deux.",
 		],
 		role: [
-			"Je n'ai pas écrit l'essentiel de ce site. C'était justement le but, et mon travail était de faire en sorte qu'il sorte bien quand même.",
-			"Nous l'avons conçu à deux. Il récupérait les textes de l'équipe marketing et nous reprenions ensemble ce que chaque section devait dire, et dans quel ordre, avant que quoi que ce soit ne devienne une page. Je relisais la structure : ce qui doit se trouver en haut, quelle section suit laquelle, où le raisonnement perd le lecteur. Puis les détails : la cohérence des espacements d'une section à l'autre, les problèmes d'accessibilité qu'il n'avait pas encore rencontrés, et les mises en page qui fonctionnent en anglais et s'effondrent en japonais.",
-			"Les retours se faisaient par tours. Les miens d'abord, puis ceux de toute l'entreprise : le marketing sur le message, tout le monde sur la question de savoir si le site remplissait bien sa mission. Il corrigeait en réponse à ces retours plutôt qu'à mon avis, ce qui est une chose différente et plus utile à apprendre.",
-			"Là où j'ai vraiment mis les mains, c'est le déploiement, parce qu'il n'en avait jamais fait. Nous l'avons traversé ensemble : une branche de release dans le dépôt, puis le serveur Linux, pull, installation, un environnement virtuel Python pour le petit service Django derrière le formulaire de contact, un service pour l'application Next.js, et NGINX devant les deux. Il conduisait, j'expliquais pourquoi chaque étape existait.",
-			"Depuis la mise en ligne, c'est de la maintenance plutôt que du développement : le garder en ligne, et surveiller les dépendances.",
+			"J'étais lead technique et mentor sur ce projet. Le développeur junior a écrit l'essentiel du site. Nous l'avons conçu ensemble, j'ai relu son travail, et nous avons fait le déploiement ensemble.",
+			"Avant de construire la moindre page, nous avons repris ce que chaque section devait dire et dans quel ordre. Il récupérait les textes de l'équipe marketing et je relisais la structure, puis les détails, comme les espacements, des problèmes d'accessibilité qu'il n'avait pas encore rencontrés, et des mises en page qui fonctionnaient en anglais et s'effondraient en japonais.",
+			"Les retours se faisaient par tours, d'abord les miens, puis ceux de toute l'entreprise, le marketing sur le message et tout le monde sur la question de savoir si le site remplissait sa mission. Je pense que travailler à partir de tous ces retours lui a été plus utile que de suivre mon avis.",
+			"Il n'avait jamais rien déployé, donc nous l'avons fait ensemble sur le serveur Linux, avec l'application Next.js, un petit service Django pour le formulaire de contact, et NGINX devant les deux. Il exécutait les étapes et je lui expliquais à quoi servait chacune.",
 		],
 		roleOwned: [
 			"Structure, hiérarchie et ordre des sections",
@@ -1016,12 +1014,12 @@ const FR_COPY: CopyBySlug = {
 			"Relecture par toute l'entreprise",
 		],
 		resultLead:
-			"Un développeur qui n'avait construit que des fonctionnalités dans ax3 a mené un site entier de la première maquette au service en production.",
+			"Le développeur junior a mené un site entier de la maquette à la mise en ligne.",
 		resultBody: [
-			"Le site est en ligne en anglais et en japonais depuis 2023, et c'est ce vers quoi Manzanita oriente ses prospects : une page qui explique le Gen3 en partant de zéro et se termine par un formulaire de contact, et il génère les demandes pour lesquelles il a été construit. Depuis, il a demandé de la maintenance, pas du développement.",
+			"C'est la page vers laquelle Manzanita oriente les gens. Elle explique le Gen3 en partant de zéro et se termine par un formulaire de contact. Depuis la mise en ligne, elle a demandé de la maintenance, mais pas de développement supplémentaire.",
 		],
 		outroLead:
-			"Ça vous parle ? Écrivez-moi au sujet de votre projet, que vous cherchiez quelqu'un pour le construire ou pour vous assurer qu'il soit bien construit.",
+			"En freelance, je peux construire un site comme celui-ci, ou accompagner l'équipe qui le construit.",
 		shotCaptions: ["l'étude de cas gen3, en anglais", "la même section, en japonais"],
 		shotAlts: [
 			"La section étude de cas Gen3 du site de Manzanita en anglais : une chaîne de fitness nationale, un CTR multiplié par 5 sur 3,3 millions d'impressions.",
@@ -1033,19 +1031,19 @@ const FR_COPY: CopyBySlug = {
 	},
 	cominauv: {
 		tagline:
-			"Un site bilingue de cinq pages pour une carrière d'améthyste, construit à la main à partir d'une charte graphique pensée pour le papier.",
+			"Un site de cinq pages pour une carrière d'améthyste, en français et en anglais, construit à la main à partir d'une charte graphique pensée pour le papier.",
 		stinger:
-			"Aucune dépendance à mettre à jour, aucun build à relancer, aucun framework à quitter. Rien là-dedans ne peut se périmer.",
+			"Les cinq pages sont écrites à la main, et il n'y a rien à y maintenir à jour.",
 		goal: [
-			"Un studio de design avait déjà produit la charte graphique : une police de titrage, un accent vert, des coupes de sections en diagonale et un logo cristal géométrique. Mon travail était d'en faire un site qui fonctionne, sans designer à qui la renvoyer et sans rien changer à ce qu'ils avaient décidé.",
-			"Le client avait posé une contrainte ferme : le moins de JavaScript possible. Il n'y a donc aucun framework, aucune étape de build et pas un seul fichier .js sur le site. La logique qui existe tient dans quelques blocs en ligne : un menu mobile, un sélecteur de calibre sur les fiches produits, l'année du copyright.",
-			"Le site devait porter un vrai travail commercial. Six sections expliquent la carrière, les produits et les visites, en français, avec la page d'accueil et la page visites également en anglais, et se terminent sur une page qui vise directement les investisseurs.",
+			"Un studio de design avait déjà fait la charte graphique, avec une police de titrage, un accent vert, des coupes de sections en diagonale et un logo cristal géométrique. Je devais en faire un site qui fonctionne sans rien changer à ce que le studio avait décidé, et sans designer vers qui me tourner.",
+			"Le client voulait le moins de JavaScript possible, donc je n'ai utilisé ni framework ni étape de build, et il n'y a pas un seul fichier .js sur le site. Les seuls scripts sont quelques blocs en ligne pour le menu mobile, le sélecteur de calibre sur les fiches produits et l'année du copyright.",
+			"Le site avait un rôle commercial. Six sections expliquent la carrière, les produits et les visites, et se terminent sur une page destinée aux investisseurs. Il est en français, avec la page d'accueil et la page visites également en anglais.",
 		],
 		role: [
-			"Toute la partie web était à moi : la mise en page complète, chaque page, les deux langues, le tout écrit à la main.",
-			"Le plus intéressant a été de traduire une charte pensée pour le papier en quelque chose qui se comporte. Des bords de sections en diagonale qui tiennent à toutes les largeurs, une police de titrage qui reste lisible jusqu'au téléphone, une palette qui alterne clair et sombre section par section sans virer au bruit, et un catalogue produits avec calibres et grilles tarifaires qui devait avoir l'air dessiné plutôt que tabulé.",
-			"Travailler sans framework change ce sur quoi on passe son temps. Il n'y a pas de composant vers lequel se tourner, donc la cohérence vient de la feuille de style et de la discipline, et chaque page est écrite en entier. En échange, plus rien ne s'interpose entre le visiteur et la page.",
-			"Aucune IA n'a été utilisée, à aucun moment. Le client n'en voulait pas, et c'était à lui d'en décider.",
+			"J'ai conçu la mise en page et écrit chaque page à la main, y compris les versions anglaises de la page d'accueil et de la page visites. La charte venait du studio, et les textes et les photos du client.",
+			"Le plus intéressant a été d'adapter à l'écran une charte pensée pour le papier. Les bords en diagonale devaient tenir à toutes les largeurs, la police de titrage devait rester lisible sur un téléphone, et le catalogue demandait un design à lui pour ses calibres et ses grilles tarifaires.",
+			"Sans framework, il n'y a pas de composants à réutiliser et chaque page est écrite en entier, donc la cohérence tenait à la feuille de style et à un peu de discipline.",
+			"Le client ne voulait pas d'IA sur le projet, donc je n'en ai pas utilisé.",
 		],
 		roleOwned: [
 			"Tout le design web à partir de la charte fournie",
@@ -1060,12 +1058,12 @@ const FR_COPY: CopyBySlug = {
 			"Client (textes, photographies, revue de presse)",
 		],
 		resultLead:
-			"Une charte graphique pensée pour le papier est devenue un site bilingue qui fonctionne, sans rien à installer, rien à compiler et rien qui se périme.",
+			"La charte papier est devenue un site qui fonctionne, en deux langues.",
 		resultBody: [
-			"Le projet derrière n'a jamais trouvé son financement, et l'entreprise comme son domaine ont disparu depuis. Ce n'était pas à un site web d'en décider. Ce que le site a fait, lui, c'est leur survivre : sans framework ni build, l'ensemble s'ouvre et fonctionne encore aujourd'hui exactement comme en production, directement depuis un dossier local.",
+			"Le projet n'a jamais trouvé son financement, et l'entreprise comme son domaine ont disparu depuis. Comme le site n'est fait que de fichiers statiques, il s'ouvre encore depuis un dossier local exactement comme en production.",
 		],
 		outroLead:
-			"Ça vous parle ? Écrivez-moi au sujet de votre projet, contraintes comprises. Ce sont souvent elles, le plus intéressant.",
+			"Ce genre de contraintes ne me dérange pas, et je prends aussi de petits sites en freelance.",
 		shotCaptions: ["le système de sections", "le catalogue produits"],
 		shotAlts: [
 			"Deux sections de la page d'accueil de cominauv se rejoignant sur une coupe en diagonale, sombre en haut et claire en bas, avec la gamme de produits et ses photographies en dessous.",

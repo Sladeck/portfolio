@@ -154,10 +154,10 @@ const en: Dictionary = {
 		},
 		descriptions: {
 			"": "Freelance full-stack engineer based in France: I build, secure and take over web products. Django, React and Next.js, eight years shipping end to end.",
-			about: "Background, toolbelt, and adjacent fields.",
-			projects: "A selection of projects, including ax3.io, GUIdance, PortKeep, Hikari Atlas, Manzanita, and The Obsidian Table.",
+			about: "Eight years on a SaaS platform in Japan, from intern to leading a small team, and now freelance in France.",
+			projects: "Selected projects and my role in each: ax3.io, GUIdance, PortKeep, Hikari Atlas, Manzanita, The Obsidian Table and cominauv.",
 			changelog: "Latest public commits from github.com/Sladeck.",
-			contact: "Get in touch about freelance work.",
+			contact: "Contact details and form for freelance work. Replies within 24 hours on weekdays.",
 			inspiration: "The references behind this site's terminal look.",
 		},
 	},
@@ -181,7 +181,7 @@ const en: Dictionary = {
 		metaAvailable: "AVAILABLE",
 		subtitle: "Freelance full-stack engineer",
 		tagline:
-			"I build, secure and take over web products for startups and growing teams, on my own or alongside your developers. Eight years shipping a SaaS end to end, now freelance from France.",
+			"I build, secure and take over web products for startups and growing teams, on my own or alongside the developers already there. Eight years shipping a SaaS end to end, now freelance from France.",
 		hireMe: "> hire_me",
 		viewWork: "> view_work",
 		servicesTitle: "SERVICES",
@@ -220,10 +220,9 @@ const en: Dictionary = {
 	},
 	about: {
 		paragraphs: [
-			"At the end of my third year of a Bachelor's in Paris, I moved to Japan alone, left family and friends behind, and joined a small startup called Manzanita to build ax3.io: a SaaS platform mixing real neuroscience research with marketing. I stayed eight years.",
-			"I started as an intern, became the sole full-time developer with a junior's title and a lead's responsibilities, then grew into a platform engineer leading a small team. Whatever needed doing, I was the only one who could do it: turning ideas into design into working software, running the office's IT, mentoring junior developers and designers, acting as security officer, writing documentation and privacy policies, and sitting in front of clients to explain the tech myself.",
-			"The result: our tech is now used by a major international consulting company.",
-			"All of it in a foreign country, a foreign culture, a foreign language, which is why an unfamiliar codebase or a tight brief doesn't worry me. Now I'm back in France and freelance: if you have a product to build, secure or take over, I'd like to hear about it.",
+			"At the end of my third year of a Bachelor's in Paris, I moved to Japan alone, left family and friends behind, and joined a small startup called Manzanita to build ax3.io, a SaaS platform mixing real neuroscience research with marketing. I stayed eight years.",
+			"I started as an intern, became the sole full-time developer with a junior's title and a lead's responsibilities, then grew into a platform engineer leading a small team. The company was small, so I did a bit of everything. I designed and developed the product, ran the office's IT, mentored junior developers and designers, acted as security officer, wrote documentation and privacy policies, and met clients to explain the tech myself. That tech is now used by a major international consulting company.",
+			"All of it was in a foreign country and a foreign language, which is why an unfamiliar codebase or a tight brief doesn't worry me. I'm now back in France and work as a freelancer, building, securing and taking over web products.",
 		],
 		toolbeltTitle: "TOOLBELT",
 		adjacentFieldsTitle: "ADJACENT FIELDS",
@@ -270,18 +269,19 @@ const en: Dictionary = {
 		},
 		descriptions: {
 			guidance:
-				"Open-source Claude plugin giving an AI agent UI design rules with their sources, from spacing to WCAG 2.2. On twelve UI tests, Claude scores 97 to 100% with it, 69 to 87% without.",
+				"An open-source Claude plugin with design rules and their sources. On 12 test projects, Claude fixes 97 to 100% of the problems with it, and 69 to 87% on its own.",
 			portkeep:
-				"Free desktop app that puts every local dev server in one list, for you and for your AI agent. Written in Rust, 6 MB on a Mac: concept and decisions by me, built by directing Claude Code.",
+				"A free, open-source desktop app to manage local dev servers from one list, by hand or through an AI agent. I decided what it does and how it looks, and Claude Code wrote the code.",
 			hikari:
-				"Japan drawn only with light from real scientific data: ten chapters and 45 free OLED wallpapers. Concept, art direction and data review by me, built by directing Claude Code.",
+				"Japan drawn with light from real scientific data, with ten chapters and 45 free wallpapers. I directed the project and checked the data, and Claude Code wrote most of the code.",
 			obsidian:
-				"My own food blog, reviewing restaurants I love around the world. Design and frontend by me, API built by directing Claude Code, on a Linux server I set up from scratch.",
-			ax3: "Neuroscience-based marketing SaaS licensed by a major consulting firm. Eight years owning product, design and engineering: ~200,000 profiles, one outage in five years.",
+				"My reviews of the restaurants I love around the world. I designed the site and wrote most of the frontend, built the API by directing Claude Code, and set up the server.",
+			ax3:
+				"A marketing platform based on neuroscience, licensed by a major consulting firm. I led product, design and engineering for eight years, with one outage in five years.",
 			manzanita:
-				"Public website for Manzanita, my previous company in Tokyo, where we built ax3. A junior developer I mentored built it in English and Japanese, with me as tech lead.",
+				"The site of the company behind ax3, in English and Japanese. A junior developer built it with me as tech lead, and I reviewed his work and went through the deployment with him.",
 			cominauv:
-				"Website for a startup that bought an amethyst quarry. Plain HTML/CSS by client request, no framework, hand-built in two languages from a brand guide drawn for print.",
+				"A site for an amethyst quarry, in French and English. I wrote it by hand in HTML and CSS from a print brand guide, because the client wanted as little JavaScript as possible.",
 		},
 	},
 	contact: {
@@ -345,10 +345,10 @@ const fr: Dictionary = {
 		},
 		descriptions: {
 			"": "Ingénieur full-stack freelance basé en France : je construis, sécurise et reprends des produits web. Django, React et Next.js, huit ans à livrer de bout en bout.",
-			about: "Parcours, boîte à outils, et domaines connexes.",
-			projects: "Une sélection de projets, dont ax3.io, GUIdance, PortKeep, Hikari Atlas, Manzanita et The Obsidian Table.",
+			about: "Huit ans sur une plateforme SaaS au Japon, de stagiaire à responsable d'une petite équipe, et aujourd'hui freelance en France.",
+			projects: "Une sélection de projets et mon rôle dans chacun : ax3.io, GUIdance, PortKeep, Hikari Atlas, Manzanita, The Obsidian Table et cominauv.",
 			changelog: "Derniers commits publics depuis github.com/Sladeck.",
-			contact: "Contactez-moi pour une mission freelance.",
+			contact: "Coordonnées et formulaire pour une mission freelance. Réponse sous 24 heures en semaine.",
 			inspiration: "Les références derrière le style terminal de ce site.",
 		},
 	},
@@ -372,7 +372,7 @@ const fr: Dictionary = {
 		metaAvailable: "DISPONIBLE",
 		subtitle: "Ingénieur full-stack freelance",
 		tagline:
-			"Je construis, sécurise et reprends des produits web pour des startups et des équipes en croissance, seul ou aux côtés de vos développeurs. Huit ans à livrer un SaaS de bout en bout, désormais freelance depuis la France.",
+			"Je construis, sécurise et reprends des produits web pour des startups et des équipes en croissance, seul ou avec les développeurs déjà en place. Huit ans à livrer un SaaS de bout en bout, désormais freelance depuis la France.",
 		hireMe: "> me_recruter",
 		viewWork: "> voir_projets",
 		servicesTitle: "SERVICES",
@@ -412,10 +412,9 @@ const fr: Dictionary = {
 	},
 	about: {
 		paragraphs: [
-			"À la fin de ma troisième année de licence à Paris, je suis parti seul au Japon, laissant famille et amis derrière moi, pour rejoindre une petite startup appelée Manzanita et construire ax3.io : une plateforme SaaS mêlant recherche en neurosciences et marketing. J'y suis resté huit ans.",
-			"J'ai commencé comme stagiaire, suis devenu l'unique développeur à temps plein avec un titre de junior mais des responsabilités de lead, puis j'ai évolué vers un rôle d'ingénieur plateforme à la tête d'une petite équipe. Quoi qu'il faille faire, j'étais le seul à pouvoir le faire : transformer des idées en design puis en logiciel fonctionnel, gérer l'informatique du bureau, encadrer développeurs et designers juniors, agir comme responsable sécurité, rédiger documentation et politiques de confidentialité, et m'asseoir en face des clients pour leur expliquer la technique moi-même.",
-			"Résultat : notre technologie est aujourd'hui utilisée par un grand cabinet de conseil international.",
-			"Tout cela dans un pays étranger, une culture étrangère, une langue étrangère : c'est pourquoi un code inconnu ou un cahier des charges serré ne m'inquiète pas. Je suis maintenant de retour en France, en freelance : si vous avez un produit à construire, à sécuriser ou à reprendre, parlons-en.",
+			"À la fin de ma troisième année de licence à Paris, je suis parti seul au Japon, laissant famille et amis derrière moi, pour rejoindre une petite startup appelée Manzanita et construire ax3.io, une plateforme SaaS mêlant recherche en neurosciences et marketing. J'y suis resté huit ans.",
+			"J'ai commencé comme stagiaire, je suis devenu l'unique développeur à temps plein, avec un titre de junior et des responsabilités de lead, puis j'ai évolué vers un rôle d'ingénieur plateforme à la tête d'une petite équipe. L'entreprise était petite, donc j'ai fait un peu de tout. J'ai conçu et développé le produit, géré l'informatique du bureau, encadré développeurs et designers juniors, joué le rôle de responsable sécurité, rédigé documentation et politiques de confidentialité, et rencontré les clients pour leur expliquer la technique moi-même. ax3.io est aujourd'hui utilisé par un grand cabinet de conseil international.",
+			"Tout cela s'est passé dans un pays étranger et dans une langue étrangère, et c'est pourquoi un code inconnu ou un cahier des charges serré ne m'inquiète pas. Je suis maintenant de retour en France, où je construis, sécurise et reprends des produits web en freelance.",
 		],
 		toolbeltTitle: "BOÎTE À OUTILS",
 		adjacentFieldsTitle: "DOMAINES CONNEXES",
@@ -462,18 +461,19 @@ const fr: Dictionary = {
 		},
 		descriptions: {
 			guidance:
-				"Plugin Claude open source qui donne à un agent IA des règles de design d'interface avec leurs sources, de l'espacement aux WCAG 2.2. Sur douze tests, Claude obtient 97 à 100% avec et 69 à 87% sans.",
+				"Un plugin Claude gratuit et open source, avec des règles de design d'interface et leurs sources. Sur 12 projets de test, Claude corrige 97 à 100% des problèmes avec lui, et 69 à 87% tout seul.",
 			portkeep:
-				"Application de bureau gratuite et open source : tous vos serveurs de dev locaux dans une seule liste, pour vous et votre agent IA. En Rust, 6 Mo sur Mac. Conçue par moi, construite en dirigeant Claude Code.",
+				"Une application de bureau gratuite et open source pour gérer ses serveurs de dev locaux dans une seule liste, à la main ou via un agent IA. J'ai décidé de ce qu'elle fait, Claude Code a écrit le code.",
 			hikari:
-				"Le Japon dessiné uniquement avec de la lumière, à partir de vraies données : dix chapitres et 45 fonds d'écran OLED gratuits. Conçu, mis en image et vérifié par moi, construit en dirigeant Claude Code.",
+				"Le Japon dessiné avec de la lumière à partir de vraies données, en dix chapitres et 45 fonds d'écran gratuits. J'ai dirigé le projet et vérifié les données, Claude Code a écrit l'essentiel du code.",
 			obsidian:
-				"Mon propre blog culinaire, où je partage les restaurants que j'aime à travers le monde. Design et frontend par moi, API construite en dirigeant Claude Code, sur un serveur Linux monté de zéro.",
-			ax3: "SaaS marketing fondé sur les neurosciences, sous licence chez un grand cabinet de conseil. Huit ans à en porter produit, design et ingénierie : ~200 000 profils, une seule panne en cinq ans.",
+				"Mes critiques des restaurants que j'aime à travers le monde. J'ai conçu le site, écrit la plus grande partie du frontend, construit l'API en dirigeant Claude Code, et monté le serveur.",
+			ax3:
+				"Une plateforme marketing fondée sur les neurosciences, sous licence chez un grand cabinet de conseil. J'ai mené produit, design et ingénierie pendant huit ans, avec ~200 000 profils et une seule panne en cinq ans.",
 			manzanita:
-				"Site public de Manzanita, ma précédente entreprise à Tokyo, où nous avons construit ax3. Un développeur junior que j'encadrais l'a réalisé en anglais et en japonais, avec moi en lead technique.",
+				"Le site de l'entreprise derrière ax3, en anglais et en japonais. Un développeur junior que j'encadrais l'a construit, et j'ai participé au design, relu son travail et fait le premier déploiement avec lui.",
 			cominauv:
-				"Site web pour une startup qui a acheté une carrière d'améthyste. HTML/CSS pur à la demande du client, sans framework, construit à la main en deux langues à partir d'une charte pensée pour le papier.",
+				"Un site pour une carrière d'améthyste, en français et en anglais. Je l'ai écrit à la main en HTML et CSS à partir d'une charte papier, parce que le client voulait le moins de JavaScript possible.",
 		},
 	},
 	contact: {
